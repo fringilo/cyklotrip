@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darček: cyklovýlet</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and simple, big type for a dad on his phone; Slovak, short sentences.
+   IDEA: a gift box that opens into two route tickets; tapping one is the choice.
+   PICTURE: each trip card carries a small drawn route line (river vs. mountains to sea).
+   COLOUR and TYPE: alpine green ground, apple red for trip A, sea blue for trip B; Fraunces + Inter.
+   LAYOUT: one screen at a time, single column, large buttons, sticky action at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f4,#0f1a15);--ink:light-dark(#16231c,#e8efe9);--soft:light-dark(#4b5a51,#a9b8ae);--card:light-dark(#ffffff,#17251e);--line:light-dark(#d9e2dc,#2a3a31);--green:#1D2B24;--a:light-dark(#b3361f,#ff8a6e);--b:light-dark(#1d5fa6,#79b4f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0}.muted{color:var(--soft)}
+main{max-width:560px;margin:0 auto;padding:20px 16px 120px}
+.screen{display:none;gap:18px}.screen.on{display:grid}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:56px;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+.btn:focus-visible,.trip:focus-visible,.back:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.pri{background:var(--green);color:#fff}.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.wa{background:#1f9d55;color:#fff}
+.back{font:inherit;font-weight:600;background:none;border:0;color:var(--ink);min-height:44px;padding:0;cursor:pointer;justify-self:start}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.gift{background:var(--green);color:#f4f8f5;border-radius:22px;padding:28px 22px;display:grid;gap:16px;text-align:center;justify-items:center}
+.gift h1{font-size:clamp(34px,9vw,46px)}
+.gift p{color:#d5e2da}
+.box{width:170px;height:150px}
+.box .lid{transform-origin:85px 52px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.opened .box .lid{transform:translateY(-26px) rotate(-14deg)}
+@keyframes bob{50%{transform:translateY(-5px)}}.box{animation:bob 2.4s ease-in-out infinite}
+</style>
+<section class="screen on" id="s-intro" aria-labelledby="h-intro">
+  <div class="gift" id="gift">
+    <svg class="box" viewBox="0 0 170 150" aria-hidden="true">
+      <rect x="22" y="62" width="126" height="82" rx="8" fill="#b3361f"/><rect x="22" y="62" width="126" height="16" fill="#8f2a17"/>
+      <rect x="77" y="62" width="16" height="82" fill="#f2b08f"/>
+      <g class="lid"><rect x="14" y="40" width="142" height="26" rx="7" fill="#cf4a30"/><rect x="77" y="40" width="16" height="26" fill="#f2b08f"/>
+      <path d="M85 40c-18-24-44-16-34-2 6 8 22 4 34 2zm0 0c18-24 44-16 34-2-6 8-22 4-34 2z" fill="#f2b08f"/></g>
+    </svg>
+    <h1 id="h-intro">Ocino, máš darček!</h1>
+    <p>Spoločný cyklovýlet do Talianska: tri noci, okolo 175 km na bicykli. Pripravil som dve trasy a vybrať si môžeš ty.</p>
+    <button class="btn pri" style="background:#f2b08f;color:#1D2B24;width:100%" id="open">Otvoriť darček</button>
+  </div>
+  <p class="muted" style="text-align:center;font-size:15px">Od Mara · Vianoce 2026</p>
+</section>
+
+<style>
+.trip{all:unset;box-sizing:border-box;display:grid;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;border-top:8px solid var(--c)}
+.trip .tag{font-weight:700;color:var(--c);font-size:15px}
+.trip h2{font-size:30px}
+.trip svg{width:100%;height:90px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600;white-space:nowrap}
+.more{font-weight:700;color:var(--c)}
+</style>
+<section class="screen" id="s-pick" aria-labelledby="h-pick">
+  <h1 id="h-pick" style="font-size:34px">Ktorou trasou pôjdeme?</h1>
+  <p class="muted">Ťukni na trasu, pozri si ju a potom vyber.</p>
+  <button class="trip" style="--c:var(--a)" data-go="a">
+    <span class="tag">Trasa A</span><h2>Popri Adiži</h2>
+    <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M0 70 L40 30 L70 55 L110 18 L150 60 L300 70 L300 90 L0 90Z" fill="currentColor" opacity=".08"/><path d="M10 28 C70 34 90 44 140 50 S220 58 290 72" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="28" r="6" fill="var(--c)"/><circle cx="290" cy="72" r="6" fill="var(--c)"/></svg>
+    <p>Bolzano → Trento → Verona. Rovina popri rieke, jablkové sady, vinice a na konci Aréna vo Verone.</p>
+    <div class="chips"><span class="chip">175 km za 2 dni</span><span class="chip">takmer rovina</span><span class="chip">autom 8 – 9 h</span></div>
+    <span class="more">Pozrieť trasu A →</span>
+  </button>
+  <button class="trip" style="--c:var(--b)" data-go="b">
+    <span class="tag">Trasa B</span><h2>Z Álp k moru</h2>
+    <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M0 60 L30 12 L60 40 L90 20 L130 70 L300 80 L300 90 L0 90Z" fill="currentColor" opacity=".08"/><path d="M10 12 C60 20 90 50 130 62 S230 78 290 80" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="12" r="6" fill="var(--c)"/><path d="M250 84 q10 -6 20 0 t20 0" fill="none" stroke="var(--c)" stroke-width="3"/></svg>
+    <p>Tarvisio → Venzone → Udine → Grado. Stará železnica s tunelmi, renesančné mestá a kúpanie v mori.</p>
+    <div class="chips"><span class="chip">175 km za 3 dni</span><span class="chip">z kopca k moru</span><span class="chip">autom 4,5 h</span></div>
+    <span class="more">Pozrieť trasu B →</span>
+  </button>
+</section>
+
+<style>
+.hero{border-radius:20px;padding:20px;color:#fff;display:grid;gap:8px}
+.hero h1{font-size:34px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fact{background:var(--card);border-radius:14px;padding:12px 10px;text-align:center}
+.fact b{display:block;font-family:Fraunces,serif;font-size:24px;line-height:1.1}
+.fact span{font-size:13px;color:var(--soft)}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.days li{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:4px;border-left:5px solid var(--c)}
+.days b{font-size:15px;color:var(--c)}
+.days strong{font-family:Fraunces,serif;font-size:21px;font-weight:600}
+.days p{font-size:16px}
+.box2{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.box2 h3{font-size:20px}
+.box2 ul{margin:0;padding-left:20px;font-size:16px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:560px;margin:0 auto;display:grid}
+</style>
+<section class="screen" id="s-trip" aria-labelledby="t-title">
+  <button class="back" data-back="pick">← Späť na obe trasy</button>
+  <div class="hero" id="t-hero"><span id="t-tag" style="font-weight:700;color:#ffe3d6"></span><h1 id="t-title"></h1><p id="t-lead"></p></div>
+  <div class="facts" id="t-facts"></div>
+  <h2 style="font-size:26px">Program</h2>
+  <ol class="days" id="t-days"></ol>
+  <div class="box2"><h3>Kde budeme spať</h3><ul id="t-stay"></ul></div>
+  <div class="box2"><h3>Dobré vedieť</h3><ul id="t-know"></ul></div>
+  <a class="btn ghost" href="itinerar/">Podrobný itinerár s mapami a rozpočtom</a>
+  <div class="bar"><div class="in"><button class="btn pri" id="choose">Vyberám túto trasu</button></div></div>
+</section>
+
+<style>
+.done{background:var(--green);color:#f4f8f5;border-radius:22px;padding:26px 22px;display:grid;gap:14px;text-align:center}
+.done h1{font-size:36px}
+.done p{color:#d5e2da}
+.msg{background:var(--card);border-radius:14px;padding:14px 16px;font-size:16px;border:1px dashed var(--line)}
+.conf span{display:inline-block;width:10px;height:14px;border-radius:2px;margin:0 3px;animation:fall 1.2s ease-out both}
+@keyframes fall{from{transform:translateY(-30px) rotate(0);opacity:0}to{transform:none;opacity:1}}
+</style>
+<section class="screen" id="s-done" aria-labelledby="h-done">
+  <div class="done">
+    <div class="conf" aria-hidden="true"><span style="background:#f2b08f"></span><span style="background:#ff8a6e;animation-delay:.1s"></span><span style="background:#79b4f0;animation-delay:.2s"></span><span style="background:#9fe0da;animation-delay:.3s"></span><span style="background:#f2b08f;animation-delay:.4s"></span></div>
+    <h1 id="h-done"></h1>
+    <p>Posledný krok: pošli mi svoj výber, nech môžem rezervovať hotely a vlaky.</p>
+  </div>
+  <p class="msg" id="msg"></p>
+  <a class="btn wa" id="wa" href="#">Poslať Marovi cez WhatsApp</a>
+  <button class="btn ghost" id="copy">Skopírovať správu</button>
+  <p class="muted" id="copied" role="status" style="text-align:center;font-size:15px"></p>
+  <p class="muted" style="font-size:15px;text-align:center">Ak WhatsApp nemáš, skopíruj správu a pošli mi ju SMS-kou.</p>
+  <button class="back" data-back="pick" style="justify-self:center">Ešte si to rozmyslím</button>
+</section>
+
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+ a:{tag:'Trasa A',title:'Popri Adiži do Verony',bg:'linear-gradient(135deg,#1D2B24,#2f7f78)',lead:'Autom do Verony, vlakom s bicyklami do Bolzana a potom dva dni popri rieke späť k autu.',
+  facts:[['175 km','na bicykli'],['3 noci','Verona, Trento'],['8 – 9 h','autom tam']],
+  days:[['Deň 1','Cesta do Verony','Autom cez Brenner, večer prechádzka k Aréne a večera v trattorii.'],['Deň 2','Bolzano → Trento, 72 km','Ráno vlakom s bicyklami do Bolzana a potom rovina medzi jablkovými sadmi.'],['Deň 3','Trento → Verona, 103 km','Cez Rovereto a Avio, obed pod hradom, dve krátke stúpania. Kto chce, ide posledný kus vlakom.'],['Deň 4','Domov','Pomalé ráno vo Verone a cesta späť.']],
+  stay:['Verona: Bed and Bike Verona, penzión pre cyklistov s parkovaním','Trento: Hotel Venezia priamo na námestí pri dóme'],
+  know:['Najlepšie od konca apríla do júna alebo v septembri','Takmer celé po cyklotrase bez áut','Jedlo: canederli, štrúdľa, vo Verone bigoli']},
+ b:{tag:'Trasa B',title:'Z Álp k moru do Grada',bg:'linear-gradient(135deg,#1D2B24,#1d5fa6)',lead:'Autom len do Villachu, vlakom do Tarvisia a potom tri dni z hôr cez Udine až k moru. Späť k autu priamym vlakom.',
+  facts:[['175 km','na bicykli'],['3 noci','Venzone, Udine, Grado'],['4,5 h','autom tam']],
+  days:[['Deň 1','Tarvisio → Venzone, 60 km','Ráno autom do Villachu, vlakom do Tarvisia a potom stále z kopca po starej železnici s tunelmi.'],['Deň 2','Venzone → Udine, 56 km','Mierne kopce, stredoveká Gemona a večer námestie v Udine.'],['Deň 3','Udine → Grado, 58 km','Rovina cez hviezdicovú pevnosť Palmanova a rímsku Aquileiu, poobede kúpanie v mori.'],['Deň 4','Domov','Vlakom s bicyklami z Cervignana do Villachu a autom domov.']],
+  stay:['Venzone: Hotel Carnia s veľkou garážou na bicykle','Udine: Hotel San Giorgio v centre','Grado: Hotel Hannover v starom meste pri prístave'],
+  know:['Len máj až september, horský úsek je v zime zatvorený','Najlepšie od štvrtka do nedele, kvôli vlaku späť','Zobrať plavky. Jedlo: frico, prosciutto zo San Daniele, ryby v Grade']}
+};
+let cur='a';
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));scrollTo(0,0)};
+$('open').addEventListener('click',()=>{$('gift').classList.add('opened');setTimeout(()=>show('pick'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:650)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openTrip(b.dataset.go)));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.back)));
+function openTrip(k){cur=k;const t=T[k],c=k==='a'?'var(--a)':'var(--b)';
+ $('s-trip').style.setProperty('--c',c);$('t-hero').style.background=t.bg;
+ $('t-tag').textContent=t.tag;$('t-title').textContent=t.title;$('t-lead').textContent=t.lead;
+ $('t-facts').innerHTML=t.facts.map(([a,b])=>`<div class="fact"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+ $('t-days').innerHTML=t.days.map(([d,h,p])=>`<li><b>${esc(d)}</b><strong>${esc(h)}</strong><p>${esc(p)}</p></li>`).join('');
+ $('t-stay').innerHTML=t.stay.map(s=>`<li>${esc(s)}</li>`).join('');
+ $('t-know').innerHTML=t.know.map(s=>`<li>${esc(s)}</li>`).join('');
+ show('trip')}
+const text=()=>`Ahoj Maro! Ďakujem za darček. Vyberám si ${T[cur].tag}: ${T[cur].title}. Poďme na to!`;
+$('choose').addEventListener('click',()=>{try{localStorage.setItem('gift-pick',cur)}catch(e){}
+ $('h-done').textContent=`Super, ${T[cur].tag}!`;$('msg').textContent=text();
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(text());$('copied').textContent='';show('done')});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('copied').textContent='Správa je skopírovaná.'}catch(e){$('copied').textContent='Kopírovanie nefunguje, správu si prosím prepíš z rámčeka vyššie.'}});
+}
+</script>
+</body>
+</html>

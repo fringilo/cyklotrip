@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dva cyklovýlety – vyber si</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical roadbook for a dad who rides; friendly Slovak, every fact usable on the road.
+   IDEA: a cyclist's route card with two routes to choose from – river to Verona, or mountains to the sea.
+   PICTURE: full-width elevation profile of the chosen route, mountains behind, river line in front.
+   COLOUR and TYPE: alpine green ground, river teal (Adige) and sea blue (Alpe-Adria), apple red accent; Fraunces + Inter.
+   LAYOUT: green hero with the two options side by side, comparison table, trip switcher, then the chosen trip in detail. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#16231c,#e8efe9);--soft:light-dark(#4b5a51,#a9b8ae);--line:light-dark(#d9e2dc,#2a3a31);--card:light-dark(#f2f6f3,#16241d);--green:#1D2B24;--river:light-dark(#1f7a7a,#5cc2bd);--sea:light-dark(#1d5fa6,#79b4f0);--red:light-dark(#b3361f,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.5vw,40px)}h3{font-size:22px}
+.wrap{max-width:1100px;margin:0 auto}.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+a{color:var(--river)}p{margin:0}.muted{color:var(--soft)}.nw{white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:#f4f8f5}
+.hero .wrap{display:grid;gap:22px}
+.kick{font-weight:600;color:#f2b08f;font-size:15px}
+.hero h1{font-size:clamp(40px,7vw,66px)}
+.lead{font-size:clamp(17px,2vw,20px);max-width:64ch;color:#d5e2da}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.opt{display:grid;gap:8px;padding:20px 22px;border-radius:16px;background:#243a2f;color:#f4f8f5;text-decoration:none;border:2px solid transparent;align-content:start}
+.opt:hover,.opt:focus-visible{border-color:#f2b08f;outline:none}
+.opt .tag{font-weight:700;font-size:14px;color:#f2b08f}
+.opt h2{font-size:clamp(26px,3.6vw,34px)}
+.opt p{color:#d5e2da;font-size:16px}
+.opt .go{font-weight:700;color:#9fe0da;margin-top:4px}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div class="kick">Darček na Vianoce 2026 · Vyber si jeden výlet</div>
+    <h1>Dva cyklovýlety, jedna voľba</h1>
+    <p class="lead">Obe trasy majú tri noci a okolo 175 km na bicykli, väčšinou po cyklotrasách bez áut a mierne z kopca. Prvá vedie popri rieke cez vinice do Verony, druhá z Álp po starej železnici až k Jadranskému moru. Ktorou pôjdeme?</p>
+    <div class="opts">
+      <a class="opt" href="#adige"><span class="tag">Trasa A</span><h2>Popri Adiži</h2><p>Bolzano → Trento → Verona. Jablkové sady, vinice, hrady a na konci Aréna vo Verone.</p><span class="go">Pozrieť trasu A →</span></a>
+      <a class="opt" href="#alpe-adria"><span class="tag">Trasa B</span><h2>Z Álp k moru</h2><p>Tarvisio → Venzone → Udine → Grado. Tunely a mosty starej železnice, renesančné mestá a kúpanie v mori.</p><span class="go">Pozrieť trasu B →</span></a>
+    </div>
+  </div>
+</header>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.cmp td:first-child{font-weight:600;width:22%}
+tfoot td{font-weight:700;border-bottom:0;font-size:18px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--soft);font-weight:600}.stack td:empty{display:none}.stack td.n{text-align:start}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Porovnanie</h2>
+  <table class="cmp stack">
+    <thead><tr><th>&nbsp;</th><th>A · Popri Adiži</th><th>B · Z Álp k moru</th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table>
+</div></section>
+
+<style>
+.switch{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.switch .row{max-width:1100px;margin:0 auto;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.seg{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:999px}
+.seg button{font:inherit;font-weight:700;font-size:15px;border:0;background:transparent;color:var(--ink);padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+.jump{display:flex;gap:2px;overflow-x:auto}
+.jump a{flex:none;padding:0 10px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;border-radius:8px}
+.jump a:hover,.jump a:focus-visible{background:var(--card)}
+@media(max-width:900px){.switch{position:static}}
+</style>
+<nav class="switch" aria-label="Výber trasy"><div class="row">
+  <div class="seg" role="group" aria-label="Trasa"><button type="button" data-t="adige" aria-pressed="true">A · Adiža</button><button type="button" data-t="alpe-adria" aria-pressed="false">B · Alpe-Adria</button></div>
+  <div class="jump"><a href="#dni">Program</a><a href="#ubytovanie">Ubytovanie</a><a href="#doprava">Doprava</a><a href="#jedlo">Jedlo</a><a href="#rozpocet">Rozpočet</a><a href="#balenie">Zbaliť</a></div>
+</div></nav>
+
+<style>
+.trip{background:var(--green);color:#f4f8f5}
+.trip .wrap{display:grid;gap:14px}
+.trip h2{font-size:clamp(30px,5vw,48px)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:#d5e2da}
+.facts b{display:block;font-family:Fraunces,serif;font-size:28px;color:#fff;line-height:1.1}
+.fig{position:relative;height:clamp(230px,34vw,340px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:#b9cdc1}
+</style>
+<section class="trip band" id="trasa"><div class="wrap">
+  <div class="kick" id="tTag"></div>
+  <h2 id="tTitle"></h2>
+  <p class="lead" id="tLead"></p>
+  <div class="facts" id="tFacts"></div>
+  <div class="fig" id="prof" role="img"><svg id="profsvg" aria-hidden="true"></svg></div>
+  <p class="cap" id="tCap"></p>
+</div></section>
+
+<style>
+.days{display:grid;gap:18px;margin-top:22px}
+.day{border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:12px}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.dnum{font-weight:700;color:var(--red);font-size:15px}
+.km{margin-left:auto;font-weight:600;color:var(--river);white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tl li{display:grid;grid-template-columns:4.2em 1fr;gap:12px}
+.tl time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip{background:var(--card);border-radius:10px;padding:12px 14px;font-size:15px}
+.tip b{color:var(--red)}
+</style>
+<section class="band" id="dni"><div class="wrap">
+  <h2>Program po dňoch</h2>
+  <p class="muted" style="margin-top:8px">Časy sú orientačné. Na bicykli rátame s pohodovým tempom okolo 17 km/h a s dlhými prestávkami.</p>
+  <div class="days" id="days"></div>
+</div></section>
+
+<style>
+.city{margin-top:30px}
+.city h3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.city h3 span{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--soft)}
+.hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.hotel{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.hotel.top{border:2px solid var(--river)}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--river);color:#fff}
+.badge.alt{background:var(--card);color:var(--ink)}
+.price{font-family:Fraunces,serif;font-size:24px;font-weight:700}
+.hotel ul{margin:0;padding-left:18px;font-size:15px}
+.hotel .minus{font-size:15px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:15px;align-self:flex-start;margin-top:auto}
+.btn:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+</style>
+<section class="band" id="ubytovanie" style="background:var(--card)"><div class="wrap">
+  <h2>Kde budeme spať</h2>
+  <p class="muted" style="margin-top:8px" id="stayNote"></p>
+  <div id="stays"></div>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:20px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:10px;align-content:start}
+.panel ul{margin:0;padding-left:18px}
+</style>
+<section class="band" id="doprava"><div class="wrap">
+  <h2>Doprava</h2>
+  <div class="grid2" id="transport"></div>
+</div></section>
+
+<style>
+.foods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:20px}
+.food{border-top:3px solid var(--red);padding-top:12px;display:grid;gap:6px;align-content:start}
+.food h3{font-size:20px}.food p{font-size:15px}
+</style>
+<section class="band" id="jedlo" style="background:var(--card)"><div class="wrap">
+  <h2>Čo a kde ochutnať</h2>
+  <div class="foods" id="foods"></div>
+</div></section>
+
+<section class="band" id="rozpocet"><div class="wrap">
+  <h2>Rozpočet pre dvoch</h2>
+  <p class="muted" style="margin-top:8px">Odhad na základe aktuálnych cien. Presné čísla budeme vedieť po rezervácii.</p>
+  <table class="stack">
+    <thead><tr><th>Položka</th><th>Čo zahŕňa</th><th class="n">Odhad</th></tr></thead>
+    <tbody id="budget"></tbody>
+    <tfoot><tr><td>Spolu</td><td></td><td class="n" id="total"></td></tr></tfoot>
+  </table>
+</div></section>
+
+<style>
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px;margin-top:20px}
+.checks label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--river);flex:none}
+.checks input:checked+span{color:var(--soft);text-decoration:line-through}
+.checks h3{grid-column:1/-1;margin-top:14px;font-size:20px}
+</style>
+<section class="band" id="balenie" style="background:var(--card)"><div class="wrap">
+  <h2>Čo si zbaliť</h2>
+  <p class="muted" style="margin-top:8px">Platí pre obe trasy. Odškrtnuté položky si stránka pamätá v tomto telefóne.</p>
+  <div class="checks" id="checks"></div>
+</div></section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}
+.info div{display:grid;gap:6px;align-content:start}
+.sos{font-family:Fraunces,serif;font-size:44px;font-weight:700;color:var(--red);line-height:1}
+footer{background:var(--green);color:#d5e2da;font-size:15px}
+footer a{color:#9fe0da}
+</style>
+<section class="band" id="info"><div class="wrap">
+  <h2>Praktické info</h2>
+  <div class="info" id="info-list"></div>
+</div></section>
+
+<footer class="band"><div class="wrap" style="display:grid;gap:8px">
+  <p>Pripravil Maro · Odkazy: <a href="https://www.visittrentino.info/en/guide/tour/adige-valley-cycle-path_tour_7024832">trasa Adiža</a> · <a href="https://www.alpe-adria-radweg.com">trasa Alpe-Adria</a> · <a href="https://www.trenitalia.com">Trenitalia</a> · <a href="https://alpe-adria-radweg.com/en/17015/micotra">vlak Micotra</a> · <a href="https://shop.asfinag.at">rakúska známka</a></p>
+  <p>Ceny a podmienky sú z decembra 2026, pred cestou ich ešte overíme.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+
+const cmp=[
+ ['Trasa na bicykli','Bolzano → Trento → Verona','Tarvisio → Venzone → Udine → Grado'],
+ ['Kilometre','~175 km za 2 dni (72 a 103 km)','~175 km za 3 dni (asi 60, 56 a 58 km)'],
+ ['Charakter','Rovina popri rieke, jablkové sady, vinice a hrady','Z hôr dolu po starej železnici, tunely a mosty, potom rovina k moru'],
+ ['Stúpania','Dve krátke na 3. deň, asi 100 a 90 m','1. deň stále z kopca (asi −500 m), 2. deň mierne kopce'],
+ ['Cesta autom','~750 km, 8 – 9 h, Brenner a talianska diaľnica','~430 km, asi 4,5 h, len rakúska známka'],
+ ['Kde nechať auto','Pri hoteli vo Verone','Na parkovisku pri stanici Villach'],
+ ['Vlak s bicyklami','Raz: Verona → Bolzano','Dvakrát: Villach → Tarvisio a z Cervignana späť do Villachu'],
+ ['Cieľ','Verona a Aréna','Grado a kúpanie v Jadranskom mori'],
+ ['Kedy','Koniec apríla až jún alebo september','Máj až september (horský úsek je od novembra do apríla zatvorený)'],
+ ['Rozpočet pre 2','900 – 1 200 €','900 – 1 150 €']
+];
+document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+const T={
+adige:{
+ tag:'Trasa A · Taliansko',title:'Popri Adiži z Álp až do Verony',accent:'#7fd6cf',fill:'#2f7f78',
+ lead:'Autom do Verony, vlakom s bicyklami do Bolzana a potom dva dni po cyklotrase popri rieke späť k autu. Takmer celý čas mierne z kopca, len na tretí deň čakajú dve krátke stúpania.',
+ facts:[['~175 km','na bicykli za 2 dni'],['−200 m','z Bolzana do Verony'],['3 noci','Verona · Trento · Verona']],
+ cap:'Profil je približný, podľa nadmorských výšok miest na trase a údajov o stúpaniach. Deň 2 je takmer bez stúpania. Na deň 3 sú dve krátke stúpania: asi 100 m medzi Pilcante a Santa Lucia pri Ale a asi 90 m pod Rivoli Veronese.',
+ aria:'Výškový profil trasy A: z Bolzana (262 m) mierne klesá cez Trento a Rovereto; pri Ale stúpanie asi 100 m, pod Rivoli Veronese asi 90 m, cieľ Verona 59 m.',
+ lo:30,hi:300,grid:[100,200],max:175,
+ prof:[[0,262],[10,252],[20,242],[30,228],[36,214],[45,207],[52,204],[58,200],[65,196],[72,194],[82,186],[92,178],[98,168],[104,164],[112,152],[116,150],[118,200],[120,248],[123,192],[126,132],[133,124],[140,104],[146,96],[149,132],[152,182],[156,162],[160,132],[166,92],[171,70],[175,59]],
+ stops:[['Bolzano','Bolzano',0],['Trento','Trento',72],['Rovereto','Rover.',98],['Avio','Avio',126],['Verona','Verona',175]],
+ hills:[[120,'+100 m','Santa Lucia'],[152,'+90 m','Rivoli']],
+ dayLines:[[72]],dayLabels:[[36,'Deň 2'],[96,'Deň 3']],
+ days:[
+  {d:'Deň 1',t:'Bratislava → Verona',km:'autom ~750 km',tl:[['7:00','Odchod z Bratislavy. Prestávky na kávu za Salzburgom a pred Brennerom.'],['12:30','Obed v Innsbrucku alebo na odpočívadle pri Brenneri.'],['16:00','Príchod do Verony, ubytovanie, auto zostáva pri hoteli až do Dňa 4.'],['18:00','Prechádzka k Aréne a na Piazza delle Erbe.'],['19:30','Večera: bigoli alebo pastissada v tradičnej trattorii.']],tip:'Večer pripraviť bicykle, nafúkať kolesá a kúpiť v aplikácii vlak na ráno aj s príplatkom za bicykle.'},
+  {d:'Deň 2',t:'Vlakom do Bolzana, na bicykli do Trenta',km:'~72 km · rovina',tl:[['6:45','Raňajky.'],['7:30','Na bicykloch na stanicu Verona Porta Nuova, regionálny vlak s piktogramom bicykla.'],['9:45','Bolzano. Káva v starom meste a štart na cyklotrase smerom na juh.'],['11:30','Salurn / Salorno, hranica Južného Tirolska a Trentina. Jablkové sady a skaly nad cestou.'],['13:00','Obed v San Michele all’Adige alebo v Lavise.'],['15:30','Trento: ubytovanie, sprcha, prechádzka po Piazza Duomo.'],['19:30','Večera: canederli, tortel di patate s carne salada, jablková štrúdľa.']],tip:'Miesto pre bicykle v regionálnom vlaku nie je istota: ak je vlak plný, počkáme na ďalší, jazdia približne každú hodinu.'},
+  {d:'Deň 3',t:'Trento → Rovereto → Avio → Verona',km:'~103 km · 2 krátke stúpania',tl:[['7:30','Raňajky a štart. Ráno je chladnejšie a bez vetra.'],['8:45','Bici Grill Nomi, prvá káva na trase.'],['10:00','Rovereto, štvrť Borgo Sacco, voliteľne zájazd do centra.'],['11:45','Medzi Pilcante a Santa Lucia pri Ale jediné väčšie stúpanie v Trentine, asi 100 m. Pomaly, na ľahký prevod.'],['12:30','Obed v Bici Grill Ruota Libera v Aviu, terasa pod hradom Sabbionara.'],['13:45','Borghetto, koniec trentinskej cyklotrasy. Ďalej vedľajšie cesty a úseky cyklotrás cez Dolcè a Volargne.'],['15:00','Stúpanie pod Rivoli Veronese, asi 90 m. Potom cyklotrasa Rivoli – Bussolengo a už len dolu k Verone.'],['17:00','Verona, sme pri aute. Rozlúčková večera.']],tip:'Plán B: z Avia alebo Aly regionálnym vlakom do Verony, asi 40 minút, príplatok za bicykel 3,50 €. Ušetrí to posledných ~40 km aj úsek po cestách.'},
+  {d:'Deň 4',t:'Verona → Bratislava',km:'autom ~750 km',tl:[['8:30','Pomalé raňajky, posledná káva vo Verone.'],['10:30','Odhlásenie z hotela (do 11:00), naložiť bicykle a vyraziť.'],['19:00','Príchod domov s dobrými príbehmi.']],tip:'Ak zostane chuť, zastávka na obed v Bolzane alebo v Innsbrucku rozdelí cestu na polovice.'}
+ ],
+ stayNote:'Ceny sú za dvojlôžkovú izbu pre dvoch na noc, ako ich uvádzajú rezervačné portály; v sezóne môžu byť vyššie. K tomu sa platí mestská daň (Verona 3,50 €, Trento 1,50 – 2 € na osobu a noc). Vo Verone treba s hotelom písomne dohodnúť, že auto zostane na parkovisku aj počas noci v Trente.',
+ stays:[
+  {city:'Verona',when:'noc 1 a noc 3 · auto tu parkuje celý výlet',list:[
+   {top:'Odporúčam',n:'Bed and Bike Verona',p:'od ~95 €',plus:['Penzión pre cyklistov: uzamknutá miestnosť na bicykle a bicykle na zapožičanie zdarma','Parkovanie zdarma priamo pri dome','Hodnotenie hostí 9,6 – 9,8 z 10','Príchod 15:00 – 20:00, odchod do 11:00'],minus:'Na okraji mesta pri výstavisku, asi 4 km od Arény. Do centra autobusom od dverí alebo na bicykli.',q:'Bed and Bike Verona Via Tevere 20a Verona'},
+   {top:'Bližšie k centru',n:'Hotel Porta Palio',p:'~70 – 140 €',plus:['Uzamykateľná miestnosť na bicykle zdarma','Parkovanie vonku zdarma, garáž asi 8 € na deň','Asi 1,4 km od stanice Porta Nuova: ráno na vlak len pár minút','Do Arény 23 minút pešo'],minus:'Klasický trojhviezdičkový hotel, hodnotenie okolo 8,3 z 10.',q:'Hotel Porta Palio Viale Colonnello Galliano 21 Verona'},
+   {top:'Apartmán',n:'Residence all’Adige',p:'cena podľa termínu',plus:['Apartmány pri rieke s vlastnou kuchyňou','Kryté parkovanie zdarma','Do Arény asi 10 minút autom'],minus:'Úschovu bicyklov treba overiť priamo s ubytovaním.',q:"Residence all'Adige Verona"}]},
+  {city:'Trento',when:'noc 2 · po prvom dni na bicykli',list:[
+   {top:'Odporúčam',n:'Hotel Garnì Venezia',p:'~87 – 130 €',plus:['Priamo na Piazza del Duomo, rodinný hotel od roku 1922','Strážená miestnosť na bicykle, bicykle smú aj na izbu','Raňajky v cene, hodnotenie 9,4 z 10','Príchod od 14:00, odchod do 11:00'],minus:'Niektoré izby sú na poschodí bez výťahu, pri rezervácii sa opýtať.',q:'Hotel Venezia Piazza del Duomo 45 Trento'},
+   {top:'Priamo na trase',n:'Fly Bike Hotel',p:'~95 – 110 €',plus:['Pár minút od cyklotrasy na juhu Trenta: ráno hneď na bicykli','Reštaurácia v hoteli, požičovňa bicyklov','Hodnotenie okolo 8,5 z 10'],minus:'Asi 4,5 km od centra, raňajky za príplatok, príchod až od 16:00.',q:'Fly Bike Hotel Via Lidorno 3 Trento'},
+   {top:'Apartmán',n:'Cinquanta4 Charme Apartment',p:'cena podľa termínu',plus:['Celý apartmán v historickej ulici, 400 m od Piazza Duomo','Kuchyňa a práčka: dá sa oprať cyklistické oblečenie','Klimatizácia a výťah'],minus:'Je v zóne ZTL a úschovu bicyklov treba dohodnúť vopred.',q:'Cinquanta4 Charme Apartment Via Manci 54 Trento'}]}
+ ],
+ transport:[
+  {h:'Autom do Verony a späť',p:'Bratislava → Viedeň → Salzburg → Innsbruck → Brennerský priesmyk → Verona. Okolo 750 km, 8 – 9 hodín aj so zastávkami.',li:['Rakúska diaľničná známka na 10 dní: <b class="nw">13 €</b> (cena na rok 2027), len digitálna, kúpiť vopred na shop.asfinag.at.','Úsek A13 Brenner v Rakúsku: <b class="nw">12,50 €</b> jedným smerom (cena 2026).','Talianska diaľnica A22 Brenner – Verona: približne <b class="nw">17 – 22 €</b> jedným smerom.','Do historického centra Verony ani Trenta autom nevchádzať: zóna ZTL s kamerami a pokutami.']},
+  {h:'Vlakom s bicyklami do Bolzana',p:'Verona Porta Nuova → Bolzano priamym regionálnym vlakom, asi 1 h 40 min až 2 h 20 min. Lístok zhruba <b class="nw">13 – 20 €</b> na osobu.',li:['Bicykel len do regionálnych vlakov s piktogramom bicykla.','Príplatok za bicykel <b class="nw">3,50 €</b> platí celý deň, kúpiť v aplikácii Trenitalia.','Miesta pre bicykle sa nerezervujú: skorý vlak a na nástupišti 15 minút vopred.','Frecciarossa a Italo bicykel nezoberú; vlaky EC áno, ale s rezerváciou.']}
+ ],
+ foods:[
+  {h:'Trento: Antica Birreria Pedavena',p:'Historický pivovar s veľkými porciami trentinskej a tirolskej kuchyne. Okolo 20 – 35 € na osobu.',q:'Antica Birreria Pedavena Trento'},
+  {h:'Trento: Osteria a le Due Spade',p:'Slávnostnejšia večera, rafinované trentinské jedlá. Okolo 40 – 60 € na osobu, treba rezervovať.',q:'Osteria a le Due Spade Trento'},
+  {h:'Na trase: Bici Grill',p:'Trento juh, Nomi, Rovereto a Ruota Libera v Aviu s terasou pod hradom a malou dielňou na opravy.',q:'Bici Grill Ruota Libera Avio'},
+  {h:'Verona: Al Bersagliere',p:'Trattoria od roku 1928 pri Piazza Bra. Bigoli s kačacím ragú a pastissada; obed s dvoma chodmi okolo 32 €.',q:'Trattoria Al Bersagliere Via Dietro Pallone 1 Verona'},
+  {h:'Verona: La Molinara',p:'Stará trattoria v štvrti Carega. Bigoli, lesso s omáčkou pearà a pastissada s polentou.',q:'Trattoria La Molinara Verona'},
+  {h:'Čo ochutnať',p:'Canederli (knedle), carne salada s tortel di patate, jablková štrúdľa; vo Verone bigoli a bollito s pearà.',q:''}
+ ],
+ budget:[['Palivo','~1 500 km tam a späť','150 – 200 €'],['Diaľničné poplatky','Rakúska známka, Brenner A13, talianska A22, oba smery','75 – 85 €'],['Vlak a bicykle','2 lístky Verona – Bolzano, 2 príplatky za bicykel, prípadne plán B','35 – 60 €'],['Ubytovanie','2 noci Verona, 1 noc Trento, dvojlôžková izba, mestská daň','300 – 420 €'],['Jedlo','Raňajky, obedy na trase, 3 večere, káva','300 – 400 €'],['Rezerva','Duša, parkovanie, zmrzlina','~50 €']],total:'900 – 1 200 €',
+ info:[['Cyklotrasa','V Trentine takmer celá oddelená od áut, po starých hrádzach medzi sadmi a vinicami. Značená ako EuroVelo 7 a Via Claudia Augusta.'],['Úsek pred Veronou','Za Borghettom končí súvislá cyklotrasa; ďalej vedľajšie cesty okolo Dolcè a Volargne, potom do kopca k Rivoli a po cyklotrase cez Bussolengo. Kto chce len cyklotrasu, ide z Avia vlakom.'],['Počasie','V apríli až júni a v septembri býva cez deň 18 – 26 °C. Popoludní môže v údolí fúkať protivietor od juhu, preto vyrážame ráno.']]
+},
+'alpe-adria':{
+ tag:'Trasa B · Rakúsko a Taliansko',title:'Z Álp po starej železnici až k moru',accent:'#9cc9ff',fill:'#2f5f8f',
+ lead:'Autom len do Villachu, vlakom s bicyklami do Tarvisia a potom tri dni po trase Alpe-Adria: najprv dolu horskými údoliami po bývalej železničnej trati, potom cez Udine a Palmanovu do lagúny v Grade. Späť k autu priamym vlakom Micotra.',
+ facts:[['~175 km','na bicykli za 3 dni'],['−750 m','z Tarvisia k moru'],['3 noci','Venzone · Udine · Grado']],
+ cap:'Profil je približný, podľa nadmorských výšok miest na trase. Prvý deň ide trasa stále mierne z kopca po bývalej železnici z Tarvisia (751 m) do Venzone. Druhý deň medzi Venzone a Udine čakajú mierne kopce, spolu asi 190 – 340 m do kopca podľa varianty. Tretí deň je rovina až k moru.',
+ aria:'Výškový profil trasy B: z Tarvisia (751 m) dlhý pozvoľný zjazd do Venzone (asi 230 m), mierne kopce do Udine (110 m) a rovina cez Palmanovu do Grada pri mori.',
+ lo:0,hi:800,grid:[200,400,600],max:175,
+ prof:[[0,751],[8,722],[15,684],[25,568],[33,470],[40,392],[50,318],[56,272],[60,232],[64,262],[68,285],[72,262],[78,238],[84,250],[90,212],[96,190],[102,168],[108,140],[116,110],[125,82],[135,52],[145,27],[155,14],[165,5],[175,2]],
+ stops:[['Tarvisio','Tarvis.',0],['Chiusaforte','Chiusaf.',40],['Venzone','Venzone',60],['Udine','Udine',116],['Palmanova','Palman.',145],['Grado','Grado',175]],
+ hills:[[68,'mierne kopce','Gemona']],
+ dayLines:[[60],[116]],dayLabels:[[30,'Deň 1'],[88,'Deň 2'],[146,'Deň 3']],
+ days:[
+  {d:'Deň 1',t:'Bratislava → Villach, vlakom do Tarvisia, na bicykli do Venzone',km:'~60 km · z kopca',tl:[['5:30','Odchod z Bratislavy cez Viedeň, Graz a Klagenfurt.'],['10:00','Villach: auto na parkovisko pri hlavnej stanici, bicykle z nosiča.'],['10:45','Vlak s bicyklami do Tarvisia (Tarvisio Boscoverde). Miesto pre bicykel treba vopred rezervovať.'],['11:30','Štart na trase Alpe-Adria: stará železnica, tunely, mosty a horské údolie rieky Fella.'],['13:00','Obed v Pontebbe alebo v Chiusaforte.'],['16:30','Venzone, stredoveké mestečko s hradbami, po zemetrasení v roku 1976 obnovené kameň po kameni.'],['19:30','Večera: frico (syr so zemiakmi), prosciutto zo San Daniele.']],tip:'Prvý deň je dlhý, ale celý z kopca. V tuneloch zapnúť svetlá; niektoré sú dlhé a chladné, oplatí sa mať po ruke vetrovku.'},
+  {d:'Deň 2',t:'Venzone → Gemona → Udine',km:'~56 km · mierne kopce',tl:[['8:30','Raňajky a štart. Prechádzka po hradbách Venzone, ak sme nestihli večer.'],['9:30','Gemona del Friuli a jej katedrála nad mestom.'],['12:30','Obed v niektorej obci na trase, napríklad v Tricesimo.'],['14:30','Udine: ubytovanie a Piazza della Libertà, ktorá pripomína Benátky.'],['18:30','Aperitív po miestnom: pohár vína „tajut" v osterii.'],['20:00','Večera: cjarsons (sladko-slané taštičky) alebo polenta s Montasiom.']],tip:'Za Venzone sa trasa delí na dve varianty; obe vedú do Udine. Kratšia a rovnejšia ide cez Gemonu.'},
+  {d:'Deň 3',t:'Udine → Palmanova → Aquileia → Grado',km:'~58 km · rovina',tl:[['8:30','Štart po rovine na juh.'],['10:00','Palmanova, pevnosť v tvare deväťcípej hviezdy (UNESCO). Káva na hlavnom námestí.'],['12:30','Aquileia: rímske vykopávky a bazilika s mozaikovou podlahou (UNESCO). Obed.'],['14:30','Most cez lagúnu do Grada, koniec trasy Alpe-Adria.'],['15:30','Ubytovanie a kúpanie v mori.'],['19:30','Večera: ryba po gradsky, boreto a la graisana.']],tip:'Na plážovú tašku nezabudnúť: plavky, uterák a opaľovací krém sa v Grade hodia hneď poobede.'},
+  {d:'Deň 4',t:'Grado → (vlak) Villach → Bratislava',km:'vlak + autom ~430 km',tl:[['8:00','Raňajky pri mori.'],['9:00','Na bicykli asi 20 km späť cez Aquileiu na stanicu Cervignano-Aquileia-Grado.'],['10:30','Priamy vlak Micotra s bicyklami do Villachu, asi 2 – 2,5 h.'],['13:30','Villach: bicykle na auto a obed.'],['18:30','Príchod domov.']],tip:'Micotra zastavuje v Cervignane len cez víkend, preto treba vyraziť vo štvrtok a vrátiť sa v nedeľu. V pracovný deň ide Micotra len z Udine; do Udine sa dá dostať regionálnym vlakom alebo cez leto autobusom pre cyklistov (BiciBus).'}
+ ],
+ stayNote:'Ceny sú za dvojlôžkovú izbu pre dvoch na noc podľa rezervačných portálov, kde ich uvádzajú; v sezóne môžu byť vyššie. K tomu sa platí miestna daň. Auto bude tri noci na parkovisku vo Villachu.',
+ stays:[
+  {city:'Venzone',when:'noc 1 · po zjazde z hôr',list:[
+   {top:'Odporúčam',n:'Hotel Ristorante Carnia',p:'od ~85 €',plus:['Priamo pri trase Alpe-Adria, asi 5 km pred Venzone','Veľká garáž na bicykle s nabíjaním, mapy a skoršie raňajky na želanie','Reštaurácia otvorená na obed aj večeru','Parkovanie, hodnotenie okolo 8,2 – 8,4 z 10'],minus:'Je mimo historického centra; do Venzone sa ide ešte 5 km po trase.',q:'Hotel Carnia Via Canal del Ferro 28 Venzone'},
+   {top:'Pri mestečku',n:'Alma Living Hotel – Al Girarrosto',p:'od ~110 €',plus:['Na okraji Venzone, pešo do centra','Hostia chvália bezpečné miesto na bicykle a garáž s nabíjaním e-bikov','Reštaurácia, záhrada a terasa'],minus:'O niečo drahší; wellness je za príplatok.',q:'Alma Living Hotel Via Pontebbana Venzone'},
+   {top:'Penzión',n:'Piano B',p:'cena podľa termínu',plus:['Malý penzión priamo vo Venzone','Hodnotenie hostí okolo 9,1 z 10'],minus:'Úschovu bicyklov treba overiť pri rezervácii.',q:'Piano B Venzone'}]},
+  {city:'Udine',when:'noc 2 · mesto s námestiami a osteriami',list:[
+   {top:'Odporúčam',n:'Hotel San Giorgio',p:'cena podľa termínu',plus:['V centre Udine, 5 minút od hradu','Blízko cyklotrasy, hostia spomínajú miesto pre bicykle','Reštaurácia v hoteli'],minus:'Cenu a podmienky pre bicykle overiť pri rezervácii.',q:'Hotel San Giorgio Udine'},
+   {top:'Pre cyklistov',n:'Hotel Suite Inn',p:'cena podľa termínu',plus:['Ubytovanie označené ako priateľské k cyklistom','Hostia chvália úschovu bicyklov a raňajky','Príchod od 13:00, odchod do 12:00'],minus:'Bez reštaurácie.',q:'Hotel Suite Inn Via di Toppo 25 Udine'},
+   {top:'Priamo na trase',n:'Meditur Hotel Udine Nord',p:'cena podľa termínu',plus:['Na severnom okraji Udine, kde trasa vchádza do mesta','Bike hotel, bicykle zdarma a parkovanie zdarma'],minus:'Mimo centra; večer do mesta autobusom alebo na bicykli.',q:'Meditur Hotel Udine Nord Via Alpe Adria 10'}]},
+  {city:'Grado',when:'noc 3 · cieľ pri mori',list:[
+   {top:'Odporúčam',n:'Hotel Hannover',p:'cena podľa termínu',plus:['V starom meste pri rybárskom prístave, 200 m od mora','Na zozname bike hotelov v Grade','Úschova bicyklov pod kamerovým dohľadom'],minus:'Štvorhviezdičkový, v lete drahší.',q:'Hotel Hannover Grado'},
+   {top:'Pri pláži',n:'Hotel Costa Azzurra',p:'od ~140 €',plus:['300 m od pláže Costa Azzurra','Miestnosť na bicykle, hostia chvália raňajky','Hodnotenie 9,2 z 10'],minus:'Cena podľa sezóny vyššia.',q:'Hotel Costa Azzurra Grado'},
+   {top:'Lacnejšia voľba',n:'Hotel Villa d’Este',p:'cena podľa termínu',plus:['Trojhviezdičkový hotel bez reštaurácie','Na zozname bike hotelov v Grade'],minus:'Jednoduchší hotel.',q:"Hotel Villa d'Este Via Parini 9 Grado"}]}
+ ],
+ transport:[
+  {h:'Autom do Villachu a späť',p:'Bratislava → Viedeň → Graz → Klagenfurt → Villach. Okolo 430 km, asi 4,5 hodiny. Do Talianska autom vôbec nejdeme.',li:['Rakúska diaľničná známka na 10 dní: <b class="nw">13 €</b> (cena na rok 2027), len digitálna, kúpiť vopred na shop.asfinag.at.','Parkovanie: P+R pri hlavnej stanici Villach má 90 miest a podľa parkovacieho portálu stojí asi <b class="nw">50 € za 5 dní</b>. Pred cestou overiť; ďalšia možnosť je garáž Bahnhof-Draupassage.','Žiadne mýto za Brenner ani talianske diaľnice.']},
+  {h:'Vlak Micotra s bicyklami',p:'Micotra jazdí denne medzi Villachom a Udine a cez víkend až do Terstu so zastávkou v Cervignane (pre Aquileiu a Grado).',li:['Na bicykel treba <b>vopred rezervovať miesto</b>; lístok sa dá kúpiť aj vo vlaku bez príplatku.','Villach → Udine od <b class="nw">13 €</b>; cesta Villach → Cervignano trvá asi 2 – 2,5 h.','Deň 1: Villach → Tarvisio Boscoverde, krátka jazda Micotrou alebo regionálnym vlakom.','Deň 4: v sobotu alebo v nedeľu priamo z Cervignana do Villachu. V pracovný deň len z Udine.','V septembri 2026 boli medzi Villachom a Udine na čas náhradné autobusy; cestovný poriadok na rok 2027 pred rezerváciou skontrolovať.']}
+ ],
+ foods:[
+  {h:'Venzone: reštaurácia Hotela Carnia',p:'Otvorená na obed aj večeru aj pre neubytovaných, priamo pri trase.',q:'Hotel Ristorante Carnia Venzone'},
+  {h:'Friulské špeciality',p:'Frico (zapečený syr so zemiakmi), prosciutto zo San Daniele, syr Montasio a sladko-slané cjarsons.',q:''},
+  {h:'Udine: osterie a „tajut"',p:'Tradícia malého pohára vína pred večerou v osteriách v starom meste.',q:'osteria Udine centro'},
+  {h:'Palmanova a Aquileia',p:'Káva na hviezdicovom námestí v Palmanove, obed pri bazilike v Aquileii.',q:'Palmanova Piazza Grande'},
+  {h:'Grado: boreto a la graisana',p:'Rybí guláš rybárov z lagúny, podávaný s bielou polentou. Ideálna rozlúčková večera pri prístave.',q:'boreto a la graisana Grado ristorante'},
+  {h:'Sladká bodka',p:'Gubana, friulský koláč so sušeným ovocím a orechmi.',q:''}
+ ],
+ budget:[['Palivo','~860 km tam a späť','100 – 130 €'],['Známka a parkovanie','Rakúska známka a 4 dni na parkovisku vo Villachu','60 – 70 €'],['Vlaky a bicykle','Villach → Tarvisio a Cervignano → Villach pre dvoch aj s bicyklami','60 – 90 €'],['Ubytovanie','Venzone, Udine, Grado, dvojlôžková izba, miestna daň','330 – 420 €'],['Jedlo','Raňajky, obedy na trase, 3 večere, káva','300 – 400 €'],['Rezerva','Duša, plážový slnečník, zmrzlina','~50 €']],total:'900 – 1 150 €',
+ info:[['Cyklotrasa','Taliansky úsek Alpe-Adria (FVG1) z Tarvisia do Grada má okolo 175 km, v horách vedie po bývalej železničnej trati s tunelmi a mostmi.'],['Sezóna','Úsek z Tarvisia do Venzone je každý rok od novembra do apríla zatvorený, preto len máj až september.'],['Návrat','Ak by vlak nevyšiel, cez sezónu jazdia aj súkromné kyvadlové autobusy pre cyklistov z Grada do Villachu (napr. Rudigier-Reisen).']]
+}
+};
+
+const pick=id=>T[id]?id:'adige';
+let cur=pick((location.hash||'').slice(1));
+
+/* profile */
+const svg=document.getElementById('profsvg');
+const draw=()=>{const t=T[cur],W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const sm=W<520;
+ const L=sm?14:24,R=sm?14:24,TT=H*0.2,B=sm?58:64,base=H-B+10;
+ const x=k=>L+(W-L-R)*k/t.max,y=h=>TT+(H-TT-B)*(1-(h-t.lo)/(t.hi-t.lo));
+ const hAt=k=>{const p=t.prof;for(let i=1;i<p.length;i++){const[a,ha]=p[i-1],[b,hb]=p[i];if(k<=b)return ha+(hb-ha)*(k-a)/(b-a)}return p[p.length-1][1]};
+ const mt=(a,b,c)=>`M${a},${base} L${b},${c} L${a+(b-a)*2},${base}Z`;
+ let m='';[[0.02,0.16,0.05],[0.1,0.26,0.0],[0.22,0.36,0.1],[0.34,0.47,0.2],[0.45,0.56,0.3],[0.55,0.64,0.42],[0.66,0.72,0.55]].forEach(([a,b,c])=>{m+=`<path d="${mt(W*a,W*b,TT*0.2+H*c*0.55)}" fill="#2c4237"/>`});
+ let grid='';t.grid.forEach(h=>{grid+=`<line x1="${L}" x2="${W-R}" y1="${y(h)}" y2="${y(h)}" stroke="#b9cdc1" stroke-opacity=".25" stroke-dasharray="2 6"/><text x="${W-R}" y="${y(h)-5}" text-anchor="end" fill="#b9cdc1" font-size="${sm?10:12}">${h} m</text>`});
+ const P=t.prof.map(([k,h])=>[x(k),y(h)]);
+ let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;d+=` Q${P[i][0]},${P[i][1]} ${mx},${my}`}d+=` L${P[P.length-1][0]},${P[P.length-1][1]}`;
+ const area=d+` L${P[P.length-1][0]},${base} L${P[0][0]},${base}Z`;
+ let lines='';t.dayLines.forEach(([k])=>{lines+=`<line x1="${x(k)}" x2="${x(k)}" y1="${TT*0.55}" y2="${base}" stroke="#f2b08f" stroke-dasharray="4 5" opacity=".7"/>`});
+ t.dayLabels.forEach(([k,s])=>{lines+=`<text x="${x(k)}" y="${TT*0.7}" text-anchor="middle" fill="#f2b08f" font-size="${sm?12:14}" font-weight="600">${s}</text>`});
+ let hl='';t.hills.forEach(([k,s,l])=>{const px=x(k),py=y(hAt(k));hl+=`<text x="${px}" y="${py-12}" text-anchor="middle" fill="#ffd2bd" font-weight="700" font-size="${sm?11:13}">${esc(s)}</text>`+(sm?'':`<text x="${px}" y="${py-28}" text-anchor="middle" fill="#b9cdc1" font-size="12">${esc(l)}</text>`)});
+ let dots='';t.stops.forEach(([n,s,k],i)=>{const px=x(k),ph=Math.round(hAt(k)),py=y(ph);const anc=i==0?'start':i==t.stops.length-1?'end':'middle';
+  dots+=`<circle cx="${px}" cy="${py}" r="${sm?5:7}" fill="#f2b08f" stroke="#1D2B24" stroke-width="3"/>`+
+  `<text x="${px}" y="${H-B+30}" text-anchor="${anc}" fill="#fff" font-weight="700" font-size="${sm?12:15}">${esc(sm?s:n)}</text>`+
+  `<text x="${px}" y="${H-B+(sm?46:50)}" text-anchor="${anc}" fill="#b9cdc1" font-size="${sm?11:13}">${k} km · ${ph} m</text>`});
+ svg.innerHTML=m+grid+`<path d="${area}" fill="${t.fill}" opacity=".6"/><path d="${d}" fill="none" stroke="${t.accent}" stroke-width="${sm?3:4}" stroke-linejoin="round" stroke-linecap="round"/>`+lines+hl+dots};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const render=()=>{const t=T[cur];
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===cur?'true':'false'));
+ document.getElementById('tTag').textContent=t.tag;
+ document.getElementById('tTitle').textContent=t.title;
+ document.getElementById('tLead').textContent=t.lead;
+ document.getElementById('tCap').textContent=t.cap;
+ document.getElementById('prof').setAttribute('aria-label',t.aria);
+ document.getElementById('tFacts').innerHTML=t.facts.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+ document.getElementById('days').innerHTML=t.days.map(x=>`<article class="day"><div class="dhead"><span class="dnum">${x.d}</span><h3>${esc(x.t)}</h3><span class="km">${esc(x.km)}</span></div><ol class="tl">${x.tl.map(([a,b])=>`<li><time>${a}</time><span>${esc(b)}</span></li>`).join('')}</ol><p class="tip"><b>Tip:</b> ${esc(x.tip)}</p></article>`).join('');
+ document.getElementById('stayNote').textContent=t.stayNote;
+ document.getElementById('stays').innerHTML=t.stays.map(c=>`<div class="city"><h3>${esc(c.city)}<span>${esc(c.when)}</span></h3><div class="hotels">${c.list.map((h,i)=>`<article class="hotel${i==0?' top':''}"><span class="badge${i==0?'':' alt'}">${esc(h.top)}</span><h3>${esc(h.n)}</h3><div class="price">${esc(h.p)}</div><ul>${h.plus.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="minus">${esc(h.minus)}</p><a class="btn" href="${maps(h.q)}">Ukázať na mape</a></article>`).join('')}</div></div>`).join('');
+ document.getElementById('transport').innerHTML=t.transport.map(p=>`<div class="panel"><h3>${esc(p.h)}</h3><p>${p.p}</p><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('');
+ document.getElementById('foods').innerHTML=t.foods.map(f=>`<div class="food"><h3>${esc(f.h)}</h3><p>${esc(f.p)}</p>${f.q?`<a href="${maps(f.q)}">Na mape</a>`:''}</div>`).join('');
+ document.getElementById('budget').innerHTML=t.budget.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join('');
+ document.getElementById('total').textContent=t.total;
+ document.getElementById('info-list').innerHTML=`<div><h3>Núdzové číslo</h3><span class="sos">112</span><p>Platí v Taliansku aj v Rakúsku. Zoberte si aj európsky preukaz zdravotného poistenia.</p></div>`+t.info.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+ draw();
+};
+const go=(id,scroll)=>{cur=pick(id);render();if(scroll)document.getElementById('trasa').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.t)location.hash=b.dataset.t;else go(b.dataset.t,false)}));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(T[h])go(h,true)});
+render();
+if(T[(location.hash||'').slice(1)])requestAnimationFrame(()=>document.getElementById('trasa').scrollIntoView());
+
+/* packing list */
+const pack=[['Na bicykel',['Trekingový bicykel po servise','Prilba','Predné a zadné svetlo (aj do tunelov)','Náhradná duša a lepenie','Pumpa a multikľúč','Zámok na obed a prestávky','Dve fľaše na vodu','Držiak na telefón a offline mapa']],['Oblečenie',['Cyklistické kraťasy s vložkou, 2 ks','Funkčné tričká','Ľahká vetrovka a pláštenka','Rukavice a slnečné okuliare','Oblečenie a topánky na večer','Plavky (pre trasu B)']],['Doklady a ostatné',['Občiansky preukaz','Európsky preukaz poistenia','Platobná karta a trochu hotovosti','Opaľovací krém','Nabíjačka a powerbanka','Rezervácie vlakov v telefóne']]];
+let saved={};try{saved=JSON.parse(localStorage.getItem('adige-pack')||'{}')}catch(e){}
+const ck=document.getElementById('checks');
+ck.innerHTML=pack.map(([g,items],gi)=>`<h3>${g}</h3>`+items.map((t,i)=>{const id=`p${gi}-${i}`;return `<label for="${id}"><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span>${esc(t)}</span></label>`}).join('')).join('');
+ck.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;saved[e.target.id]=e.target.checked;try{localStorage.setItem('adige-pack',JSON.stringify(saved))}catch(err){}});
+}
+</script>
+</body>
+</html>
