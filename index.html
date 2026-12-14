@@ -3,173 +3,243 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F0F9FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <title>Darček: cyklovýlet</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm and simple, big type for a dad on his phone; Slovak, short sentences.
-   IDEA: a gift box that opens into two route tickets; tapping one is the choice.
-   PICTURE: each trip card carries a small drawn route line (river vs. mountains to sea).
-   COLOUR and TYPE: alpine green ground, apple red for trip A, sea blue for trip B; Fraunces + Inter.
-   LAYOUT: one screen at a time, single column, large buttons, sticky action at the bottom. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f7f4,#0f1a15);--ink:light-dark(#16231c,#e8efe9);--soft:light-dark(#4b5a51,#a9b8ae);--card:light-dark(#ffffff,#17251e);--line:light-dark(#d9e2dc,#2a3a31);--green:#1D2B24;--a:light-dark(#b3361f,#ff8a6e);--b:light-dark(#1d5fa6,#79b4f0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Design system: design-system/cyklotrip/MASTER.md (ui-ux-pro-max)
+   Pattern: storytelling in chapters (darček → trasy → detail → výber) with a progress indicator.
+   Style: Aurora UI, subtle — soft sky/orange light in the hero only, flat cards everywhere else.
+   Colour: travel palette, sky blue + adventure orange; trip A = orange, trip B = deep sky.
+   Type: Outfit for everything, 17px body, 1.55 line height. */
+:root{
+  --color-primary:#0EA5E9;--color-on-primary:#0F172A;
+  --color-accent:#EA580C;--color-on-accent:#000;
+  --bg:#F0F9FF;--fg:#0C4A6E;--card:#FFFFFF;--muted:#E8F2F8;--muted-fg:#475569;--border:#BAE6FD;--ring:#0F172A;
+  --trip-a:#C2410C;--trip-b:#0369A1;--ok:#15803D;
+  --radius:18px;--space-xs:4px;--space-sm:8px;--space-md:24px;--space-lg:32px;--space-xl:48px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B1220;--fg:#E0F2FE;--card:#111C2E;--muted:#16243A;--muted-fg:#A5B4C7;--border:#1E3A5F;--ring:#E0F2FE;--trip-a:#FB923C;--trip-b:#38BDF8}}
+:root[data-theme=dark]{--bg:#0B1220;--fg:#E0F2FE;--card:#111C2E;--muted:#16243A;--muted-fg:#A5B4C7;--border:#1E3A5F;--ring:#E0F2FE;--trip-a:#FB923C;--trip-b:#38BDF8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
-p{margin:0}.muted{color:var(--soft)}
-main{max-width:560px;margin:0 auto;padding:20px 16px 120px}
-.screen{display:none;gap:18px}.screen.on{display:grid}
-.btn{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:56px;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
-.btn:focus-visible,.trip:focus-visible,.back:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-.pri{background:var(--green);color:#fff}.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.wa{background:#1f9d55;color:#fff}
-.back{font:inherit;font-weight:600;background:none;border:0;color:var(--ink);min-height:44px;padding:0;cursor:pointer;justify-self:start}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(128px + env(safe-area-inset-bottom))}
+.screen{display:none;gap:var(--space-md)}.screen.on{display:grid;animation:in .3s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.btn{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:14px;min-height:56px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;text-align:center;transition:transform .15s var(--ease),background-color .2s,box-shadow .2s;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn-pri{background:var(--color-primary);color:var(--color-on-primary)}
+.btn-pri:hover{background:#38BDF8}
+.btn-acc{background:var(--color-accent);color:var(--color-on-accent)}
+.btn-ghost{background:var(--card);color:var(--fg);border:2px solid var(--border)}
+.btn-ghost:hover{border-color:var(--color-primary)}
+.btn-wa{background:#15803D;color:#fff}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:10px}
+.link-back{font:inherit;font-weight:600;background:none;border:0;color:var(--fg);min-height:44px;padding:0 4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-self:start}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2v-4l-2-5H5l-2 5v4h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></symbol>
+</svg>
+
 <main>
+<style>
+.steps{display:flex;gap:6px;list-style:none;margin:0 0 4px;padding:0}
+.steps li{flex:1;height:6px;border-radius:99px;background:var(--border);transition:background-color .3s}
+.steps li.lit{background:var(--color-primary)}
+.steps-l{font-size:14px;font-weight:600;color:var(--muted-fg)}
+</style>
+<div aria-live="polite">
+  <ol class="steps" id="steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+  <p class="steps-l" id="stepl">Krok 1 zo 4 · Darček</p>
+</div>
 
 <style>
-.gift{background:var(--green);color:#f4f8f5;border-radius:22px;padding:28px 22px;display:grid;gap:16px;text-align:center;justify-items:center}
-.gift h1{font-size:clamp(34px,9vw,46px)}
-.gift p{color:#d5e2da}
-.box{width:170px;height:150px}
-.box .lid{transform-origin:85px 52px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.aurora{position:relative;overflow:hidden;border-radius:28px;padding:32px 22px 26px;display:grid;gap:18px;justify-items:center;text-align:center;background:var(--card);border:1px solid var(--border);isolation:isolate}
+.aurora::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(40% 35% at 25% 30%,rgba(56,189,248,.45),transparent 70%),radial-gradient(35% 30% at 75% 25%,rgba(234,88,12,.28),transparent 70%),radial-gradient(45% 40% at 55% 80%,rgba(14,165,233,.30),transparent 70%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg)}}
+.aurora h1{font-size:clamp(34px,9vw,46px);font-weight:800}
+.aurora p{font-size:18px;max-width:34ch}
+.box{width:160px;height:144px}
+.box .lid{transform-origin:80px 50px;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
 .opened .box .lid{transform:translateY(-26px) rotate(-14deg)}
-@keyframes bob{50%{transform:translateY(-5px)}}.box{animation:bob 2.4s ease-in-out infinite}
+.from{font-size:15px;color:var(--muted-fg);text-align:center}
 </style>
-<section class="screen on" id="s-intro" aria-labelledby="h-intro">
-  <div class="gift" id="gift">
-    <svg class="box" viewBox="0 0 170 150" aria-hidden="true">
-      <rect x="22" y="62" width="126" height="82" rx="8" fill="#b3361f"/><rect x="22" y="62" width="126" height="16" fill="#8f2a17"/>
-      <rect x="77" y="62" width="16" height="82" fill="#f2b08f"/>
-      <g class="lid"><rect x="14" y="40" width="142" height="26" rx="7" fill="#cf4a30"/><rect x="77" y="40" width="16" height="26" fill="#f2b08f"/>
-      <path d="M85 40c-18-24-44-16-34-2 6 8 22 4 34 2zm0 0c18-24 44-16 34-2-6 8-22 4-34 2z" fill="#f2b08f"/></g>
+<section class="screen on" id="s-intro" aria-labelledby="h-intro" data-step="1" data-label="Darček">
+  <div class="aurora" id="gift">
+    <svg class="box" viewBox="0 0 160 144" aria-hidden="true">
+      <rect x="20" y="60" width="120" height="78" rx="10" fill="#EA580C"/><rect x="20" y="60" width="120" height="14" fill="#C2410C"/>
+      <rect x="72" y="60" width="16" height="78" fill="#0EA5E9"/>
+      <g class="lid"><rect x="12" y="38" width="136" height="26" rx="8" fill="#F97316"/><rect x="72" y="38" width="16" height="26" fill="#0EA5E9"/>
+      <path d="M80 38c-17-23-42-15-32-2 6 8 21 4 32 2zm0 0c17-23 42-15 32-2-6 8-21 4-32 2z" fill="#38BDF8"/></g>
     </svg>
     <h1 id="h-intro">Ocino, máš darček!</h1>
-    <p>Spoločný cyklovýlet do Talianska: tri noci, okolo 175 km na bicykli. Pripravil som dve trasy a vybrať si môžeš ty.</p>
-    <button class="btn pri" style="background:#f2b08f;color:#1D2B24;width:100%" id="open">Otvoriť darček</button>
+    <p>Spoločný cyklovýlet do Talianska: tri noci a okolo 175 km na bicykli. Pripravil som dve trasy a vybrať si môžeš ty.</p>
+    <button class="btn btn-acc" style="width:100%" id="open"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Otvoriť darček</button>
   </div>
-  <p class="muted" style="text-align:center;font-size:15px">Od Mara · Vianoce 2026</p>
+  <p class="from">Od Mara · Vianoce 2026</p>
 </section>
 
 <style>
-.trip{all:unset;box-sizing:border-box;display:grid;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;border-top:8px solid var(--c)}
-.trip .tag{font-weight:700;color:var(--c);font-size:15px}
+.trip{font:inherit;color:inherit;text-align:left;width:100%;display:grid;gap:12px;background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;position:relative;overflow:hidden;transition:border-color .2s,transform .15s var(--ease)}
+.trip::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--c)}
+.trip:hover{border-color:var(--c)}.trip:active{transform:scale(.985)}
+.trip .tag{font-weight:700;color:var(--c);font-size:15px;display:flex;align-items:center;gap:6px}
 .trip h2{font-size:30px}
-.trip svg{width:100%;height:90px;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--bg);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600;white-space:nowrap}
-.more{font-weight:700;color:var(--c)}
+.trip .line{width:100%;height:86px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--muted);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600;white-space:nowrap}
+.chip svg.i{width:18px;height:18px;color:var(--c)}
+.more{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--c);min-height:44px;border-top:1px solid var(--border);padding-top:10px}
 </style>
-<section class="screen" id="s-pick" aria-labelledby="h-pick">
+<section class="screen" id="s-pick" aria-labelledby="h-pick" data-step="2" data-label="Dve trasy">
   <h1 id="h-pick" style="font-size:34px">Ktorou trasou pôjdeme?</h1>
-  <p class="muted">Ťukni na trasu, pozri si ju a potom vyber.</p>
-  <button class="trip" style="--c:var(--a)" data-go="a">
-    <span class="tag">Trasa A</span><h2>Popri Adiži</h2>
-    <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M0 70 L40 30 L70 55 L110 18 L150 60 L300 70 L300 90 L0 90Z" fill="currentColor" opacity=".08"/><path d="M10 28 C70 34 90 44 140 50 S220 58 290 72" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="28" r="6" fill="var(--c)"/><circle cx="290" cy="72" r="6" fill="var(--c)"/></svg>
+  <p style="color:var(--muted-fg)">Ťukni na trasu, pozri si ju a potom vyber.</p>
+  <button class="trip" style="--c:var(--trip-a)" data-go="a" aria-label="Trasa A, Popri Adiži. Otvoriť podrobnosti">
+    <span class="tag"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>Trasa A</span><h2>Popri Adiži</h2>
+    <svg class="line" viewBox="0 0 300 86" aria-hidden="true"><path d="M0 66 L40 28 L70 52 L110 16 L150 58 L300 68 L300 86 L0 86Z" fill="var(--c)" opacity=".1"/><path d="M10 26 C70 32 90 42 140 48 S220 56 290 70" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="26" r="6" fill="var(--c)"/><circle cx="290" cy="70" r="6" fill="var(--c)"/></svg>
     <p>Bolzano → Trento → Verona. Rovina popri rieke, jablkové sady, vinice a na konci Aréna vo Verone.</p>
-    <div class="chips"><span class="chip">175 km za 2 dni</span><span class="chip">takmer rovina</span><span class="chip">autom 8 – 9 h</span></div>
-    <span class="more">Pozrieť trasu A →</span>
+    <span class="chips"><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-bike"/></svg>175 km za 2 dni</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>takmer rovina</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg>autom 8 – 9 h</span></span>
+    <span class="more">Pozrieť trasu A<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></span>
   </button>
-  <button class="trip" style="--c:var(--b)" data-go="b">
-    <span class="tag">Trasa B</span><h2>Z Álp k moru</h2>
-    <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M0 60 L30 12 L60 40 L90 20 L130 70 L300 80 L300 90 L0 90Z" fill="currentColor" opacity=".08"/><path d="M10 12 C60 20 90 50 130 62 S230 78 290 80" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="12" r="6" fill="var(--c)"/><path d="M250 84 q10 -6 20 0 t20 0" fill="none" stroke="var(--c)" stroke-width="3"/></svg>
+  <button class="trip" style="--c:var(--trip-b)" data-go="b" aria-label="Trasa B, Z Álp k moru. Otvoriť podrobnosti">
+    <span class="tag"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>Trasa B</span><h2>Z Álp k moru</h2>
+    <svg class="line" viewBox="0 0 300 86" aria-hidden="true"><path d="M0 58 L30 10 L60 38 L90 18 L130 66 L300 76 L300 86 L0 86Z" fill="var(--c)" opacity=".1"/><path d="M10 10 C60 18 90 48 130 60 S230 74 290 76" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="10" r="6" fill="var(--c)"/><path d="M246 82 q10 -6 20 0 t20 0" fill="none" stroke="var(--c)" stroke-width="3"/></svg>
     <p>Tarvisio → Venzone → Udine → Grado. Stará železnica s tunelmi, renesančné mestá a kúpanie v mori.</p>
-    <div class="chips"><span class="chip">175 km za 3 dni</span><span class="chip">z kopca k moru</span><span class="chip">autom 4,5 h</span></div>
-    <span class="more">Pozrieť trasu B →</span>
+    <span class="chips"><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-bike"/></svg>175 km za 3 dni</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>z kopca k moru</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg>autom 4,5 h</span></span>
+    <span class="more">Pozrieť trasu B<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></span>
   </button>
 </section>
 
 <style>
-.hero{border-radius:20px;padding:20px;color:#fff;display:grid;gap:8px}
-.hero h1{font-size:34px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px;display:grid;gap:8px;background:var(--card);border:1px solid var(--border);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 100% 0,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%)}
+.hero .tag{font-weight:700;color:var(--c)}
+.hero h1{font-size:32px;font-weight:800}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fact{background:var(--card);border-radius:14px;padding:12px 10px;text-align:center}
-.fact b{display:block;font-family:Fraunces,serif;font-size:24px;line-height:1.1}
-.fact span{font-size:13px;color:var(--soft)}
-.days{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.days li{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:4px;border-left:5px solid var(--c)}
-.days b{font-size:15px;color:var(--c)}
-.days strong{font-family:Fraunces,serif;font-size:21px;font-weight:600}
-.days p{font-size:16px}
-.box2{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
-.box2 h3{font-size:20px}
-.box2 ul{margin:0;padding-left:20px;font-size:16px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.fact{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 8px;text-align:center;display:grid;gap:2px;justify-items:center}
+.fact svg.i{color:var(--c)}
+.fact b{font-size:22px;line-height:1.15}
+.fact span{font-size:14px;color:var(--muted-fg)}
+.sec{display:flex;align-items:center;gap:8px;font-size:24px}
+.sec svg.i{color:var(--c)}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.days li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:18px;position:relative}
+.days li::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--border)}
+.days li:last-child::before{display:none}
+.dot{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+:root[data-theme=dark] .dot{color:#0B1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dot{color:#0B1220}}
+.days strong{display:block;font-size:20px;font-weight:700}
+.days p{font-size:16px;color:var(--muted-fg)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:grid;gap:8px}
+.panel h3{display:flex;align-items:center;gap:8px;font-size:20px}
+.panel h3 svg.i{color:var(--c)}
+.panel ul{margin:0;padding-left:20px;font-size:16px;display:grid;gap:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .in{max-width:560px;margin:0 auto;display:grid}
 </style>
-<section class="screen" id="s-trip" aria-labelledby="t-title">
-  <button class="back" data-back="pick">← Späť na obe trasy</button>
-  <div class="hero" id="t-hero"><span id="t-tag" style="font-weight:700;color:#ffe3d6"></span><h1 id="t-title"></h1><p id="t-lead"></p></div>
+<section class="screen" id="s-trip" aria-labelledby="t-title" data-step="3" data-label="Podrobnosti">
+  <button class="link-back" data-back="pick"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>Späť na obe trasy</button>
+  <div class="hero"><span class="tag" id="t-tag"></span><h1 id="t-title" tabindex="-1"></h1><p id="t-lead"></p></div>
   <div class="facts" id="t-facts"></div>
-  <h2 style="font-size:26px">Program</h2>
+  <h2 class="sec"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>Program</h2>
   <ol class="days" id="t-days"></ol>
-  <div class="box2"><h3>Kde budeme spať</h3><ul id="t-stay"></ul></div>
-  <div class="box2"><h3>Dobré vedieť</h3><ul id="t-know"></ul></div>
-  <a class="btn ghost" href="itinerar/">Podrobný itinerár s mapami a rozpočtom</a>
-  <div class="bar"><div class="in"><button class="btn pri" id="choose">Vyberám túto trasu</button></div></div>
+  <div class="panel"><h3><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg>Kde budeme spať</h3><ul id="t-stay"></ul></div>
+  <div class="panel"><h3><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>Dobré vedieť</h3><ul id="t-know"></ul></div>
+  <a class="btn btn-ghost" href="itinerar/" id="t-more"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg>Podrobný itinerár s mapami</a>
+  <div class="bar"><div class="in"><button class="btn btn-pri" id="choose"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span id="choose-l">Vyberám túto trasu</span></button></div></div>
 </section>
 
 <style>
-.done{background:var(--green);color:#f4f8f5;border-radius:22px;padding:26px 22px;display:grid;gap:14px;text-align:center}
-.done h1{font-size:36px}
-.done p{color:#d5e2da}
-.msg{background:var(--card);border-radius:14px;padding:14px 16px;font-size:16px;border:1px dashed var(--line)}
-.conf span{display:inline-block;width:10px;height:14px;border-radius:2px;margin:0 3px;animation:fall 1.2s ease-out both}
-@keyframes fall{from{transform:translateY(-30px) rotate(0);opacity:0}to{transform:none;opacity:1}}
+.done{position:relative;overflow:hidden;border-radius:28px;padding:30px 22px;display:grid;gap:12px;justify-items:center;text-align:center;background:var(--card);border:1px solid var(--border);isolation:isolate}
+.done::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(40% 40% at 30% 30%,rgba(56,189,248,.35),transparent 70%),radial-gradient(40% 40% at 70% 70%,rgba(234,88,12,.25),transparent 70%)}
+.badge-ok{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.badge-ok svg.i{width:34px;height:34px;stroke-width:3}
+.done h1{font-size:34px;font-weight:800}
+.msg{background:var(--card);border:2px dashed var(--border);border-radius:14px;padding:14px 16px;font-size:17px}
+.msg-l{font-size:14px;font-weight:600;color:var(--muted-fg);margin-bottom:-14px}
+.hint{font-size:15px;color:var(--muted-fg);text-align:center}
 </style>
-<section class="screen" id="s-done" aria-labelledby="h-done">
+<section class="screen" id="s-done" aria-labelledby="h-done" data-step="4" data-label="Tvoj výber">
   <div class="done">
-    <div class="conf" aria-hidden="true"><span style="background:#f2b08f"></span><span style="background:#ff8a6e;animation-delay:.1s"></span><span style="background:#79b4f0;animation-delay:.2s"></span><span style="background:#9fe0da;animation-delay:.3s"></span><span style="background:#f2b08f;animation-delay:.4s"></span></div>
-    <h1 id="h-done"></h1>
+    <div class="badge-ok" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
+    <h1 id="h-done" tabindex="-1"></h1>
     <p>Posledný krok: pošli mi svoj výber, nech môžem rezervovať hotely a vlaky.</p>
   </div>
+  <p class="msg-l">Správa pre Mara</p>
   <p class="msg" id="msg"></p>
-  <a class="btn wa" id="wa" href="#">Poslať Marovi cez WhatsApp</a>
-  <button class="btn ghost" id="copy">Skopírovať správu</button>
-  <p class="muted" id="copied" role="status" style="text-align:center;font-size:15px"></p>
-  <p class="muted" style="font-size:15px;text-align:center">Ak WhatsApp nemáš, skopíruj správu a pošli mi ju SMS-kou.</p>
-  <button class="back" data-back="pick" style="justify-self:center">Ešte si to rozmyslím</button>
+  <a class="btn btn-wa" id="wa" href="#"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Poslať cez WhatsApp</a>
+  <button class="btn btn-ghost" id="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Skopírovať správu</button>
+  <p class="hint" id="copied" role="status"></p>
+  <p class="hint">Ak WhatsApp nemáš, skopíruj správu a pošli mi ju SMS-kou.</p>
+  <button class="link-back" data-back="pick" style="justify-self:center"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>Ešte si to rozmyslím</button>
 </section>
-
 </main>
+
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T={
- a:{tag:'Trasa A',title:'Popri Adiži do Verony',bg:'linear-gradient(135deg,#1D2B24,#2f7f78)',lead:'Autom do Verony, vlakom s bicyklami do Bolzana a potom dva dni popri rieke späť k autu.',
-  facts:[['175 km','na bicykli'],['3 noci','Verona, Trento'],['8 – 9 h','autom tam']],
-  days:[['Deň 1','Cesta do Verony','Autom cez Brenner, večer prechádzka k Aréne a večera v trattorii.'],['Deň 2','Bolzano → Trento, 72 km','Ráno vlakom s bicyklami do Bolzana a potom rovina medzi jablkovými sadmi.'],['Deň 3','Trento → Verona, 103 km','Cez Rovereto a Avio, obed pod hradom, dve krátke stúpania. Kto chce, ide posledný kus vlakom.'],['Deň 4','Domov','Pomalé ráno vo Verone a cesta späť.']],
+ a:{tag:'Trasa A',title:'Popri Adiži do Verony',c:'var(--trip-a)',anchor:'adige',lead:'Autom do Verony, vlakom s bicyklami do Bolzana a potom dva dni popri rieke späť k autu.',
+  facts:[['bike','175 km','na bicykli'],['moon','3 noci','Verona, Trento'],['car','8 – 9 h','autom tam']],
+  days:[['Cesta do Verony','Autom cez Brenner, večer prechádzka k Aréne a večera v trattorii.'],['Bolzano → Trento, 72 km','Ráno vlakom s bicyklami do Bolzana a potom rovina medzi jablkovými sadmi.'],['Trento → Verona, 103 km','Cez Rovereto a Avio, obed pod hradom, dve krátke stúpania. Kto chce, ide posledný kus vlakom.'],['Domov','Pomalé ráno vo Verone a cesta späť.']],
   stay:['Verona: Bed and Bike Verona, penzión pre cyklistov s parkovaním','Trento: Hotel Venezia priamo na námestí pri dóme'],
   know:['Najlepšie od konca apríla do júna alebo v septembri','Takmer celé po cyklotrase bez áut','Jedlo: canederli, štrúdľa, vo Verone bigoli']},
- b:{tag:'Trasa B',title:'Z Álp k moru do Grada',bg:'linear-gradient(135deg,#1D2B24,#1d5fa6)',lead:'Autom len do Villachu, vlakom do Tarvisia a potom tri dni z hôr cez Udine až k moru. Späť k autu priamym vlakom.',
-  facts:[['175 km','na bicykli'],['3 noci','Venzone, Udine, Grado'],['4,5 h','autom tam']],
-  days:[['Deň 1','Tarvisio → Venzone, 60 km','Ráno autom do Villachu, vlakom do Tarvisia a potom stále z kopca po starej železnici s tunelmi.'],['Deň 2','Venzone → Udine, 56 km','Mierne kopce, stredoveká Gemona a večer námestie v Udine.'],['Deň 3','Udine → Grado, 58 km','Rovina cez hviezdicovú pevnosť Palmanova a rímsku Aquileiu, poobede kúpanie v mori.'],['Deň 4','Domov','Vlakom s bicyklami z Cervignana do Villachu a autom domov.']],
+ b:{tag:'Trasa B',title:'Z Álp k moru do Grada',c:'var(--trip-b)',anchor:'alpe-adria',lead:'Autom len do Villachu, vlakom do Tarvisia a potom tri dni z hôr cez Udine až k moru. Späť k autu priamym vlakom.',
+  facts:[['bike','175 km','na bicykli'],['moon','3 noci','Venzone, Udine, Grado'],['car','4,5 h','autom tam']],
+  days:[['Tarvisio → Venzone, 60 km','Ráno autom do Villachu, vlakom do Tarvisia a potom stále z kopca po starej železnici s tunelmi.'],['Venzone → Udine, 56 km','Mierne kopce, stredoveká Gemona a večer námestie v Udine.'],['Udine → Grado, 58 km','Rovina cez hviezdicovú pevnosť Palmanova a rímsku Aquileiu, poobede kúpanie v mori.'],['Domov','Vlakom s bicyklami z Cervignana do Villachu a autom domov.']],
   stay:['Venzone: Hotel Carnia s veľkou garážou na bicykle','Udine: Hotel San Giorgio v centre','Grado: Hotel Hannover v starom meste pri prístave'],
   know:['Len máj až september, horský úsek je v zime zatvorený','Najlepšie od štvrtka do nedele, kvôli vlaku späť','Zobrať plavky. Jedlo: frico, prosciutto zo San Daniele, ryby v Grade']}
 };
 let cur='a';
-const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));scrollTo(0,0)};
-$('open').addEventListener('click',()=>{$('gift').classList.add('opened');setTimeout(()=>show('pick'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:650)});
+const show=(id,focusEl)=>{let s;document.querySelectorAll('.screen').forEach(x=>{const on=x.id==='s-'+id;x.classList.toggle('on',on);if(on)s=x});
+ const n=+s.dataset.step;document.querySelectorAll('#steps li').forEach((li,i)=>li.classList.toggle('lit',i<n));
+ $('stepl').textContent=`Krok ${n} zo 4 · ${s.dataset.label}`;
+ scrollTo(0,0);(focusEl||s.querySelector('h1'))?.focus?.({preventScroll:true})};
+document.querySelectorAll('.screen h1').forEach(h=>h.setAttribute('tabindex','-1'));
+$('open').addEventListener('click',()=>{$('gift').classList.add('opened');setTimeout(()=>show('pick'),reduce?0:600)});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openTrip(b.dataset.go)));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.back)));
-function openTrip(k){cur=k;const t=T[k],c=k==='a'?'var(--a)':'var(--b)';
- $('s-trip').style.setProperty('--c',c);$('t-hero').style.background=t.bg;
+function openTrip(k){cur=k;const t=T[k];$('s-trip').style.setProperty('--c',t.c);
  $('t-tag').textContent=t.tag;$('t-title').textContent=t.title;$('t-lead').textContent=t.lead;
- $('t-facts').innerHTML=t.facts.map(([a,b])=>`<div class="fact"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
- $('t-days').innerHTML=t.days.map(([d,h,p])=>`<li><b>${esc(d)}</b><strong>${esc(h)}</strong><p>${esc(p)}</p></li>`).join('');
+ $('t-facts').innerHTML=t.facts.map(([i,a,b])=>`<div class="fact">${ic(i)}<b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+ $('t-days').innerHTML=t.days.map(([h,p],i)=>`<li><span class="dot" aria-hidden="true">${i+1}</span><div><span class="sr">Deň ${i+1}: </span><strong>${esc(h)}</strong><p>${esc(p)}</p></div></li>`).join('');
  $('t-stay').innerHTML=t.stay.map(s=>`<li>${esc(s)}</li>`).join('');
  $('t-know').innerHTML=t.know.map(s=>`<li>${esc(s)}</li>`).join('');
+ $('t-more').href='itinerar/#'+t.anchor;$('choose-l').textContent=`Vyberám trasu ${k.toUpperCase()}`;
  show('trip')}
 const text=()=>`Ahoj Maro! Ďakujem za darček. Vyberám si ${T[cur].tag}: ${T[cur].title}. Poďme na to!`;
 $('choose').addEventListener('click',()=>{try{localStorage.setItem('gift-pick',cur)}catch(e){}
  $('h-done').textContent=`Super, ${T[cur].tag}!`;$('msg').textContent=text();
  $('wa').href='https://wa.me/?text='+encodeURIComponent(text());$('copied').textContent='';show('done')});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('copied').textContent='Správa je skopírovaná.'}catch(e){$('copied').textContent='Kopírovanie nefunguje, správu si prosím prepíš z rámčeka vyššie.'}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('copied').textContent='Správa je skopírovaná.'}catch(e){$('copied').textContent='Kopírovanie nefunguje, správu si prepíš z rámčeka vyššie.'}});
 }
 </script>
 </body>

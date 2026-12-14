@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dva cyklovýlety – vyber si</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, practical roadbook for a dad who rides; friendly Slovak, every fact usable on the road.
    IDEA: a cyclist's route card with two routes to choose from – river to Verona, or mountains to the sea.
    PICTURE: full-width elevation profile of the chosen route, mountains behind, river line in front.
-   COLOUR and TYPE: alpine green ground, river teal (Adige) and sea blue (Alpe-Adria), apple red accent; Fraunces + Inter.
+   COLOUR and TYPE: deep sky ground, sky blue and adventure orange (design-system/cyklotrip); Outfit.
    LAYOUT: green hero with the two options side by side, comparison table, trip switcher, then the chosen trip in detail. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#16231c,#e8efe9);--soft:light-dark(#4b5a51,#a9b8ae);--line:light-dark(#d9e2dc,#2a3a31);--card:light-dark(#f2f6f3,#16241d);--green:#1D2B24;--river:light-dark(#1f7a7a,#5cc2bd);--sea:light-dark(#1d5fa6,#79b4f0);--red:light-dark(#b3361f,#ff8a6e)}
+:root{color-scheme:light dark;--bg:light-dark(#F0F9FF,#0B1220);--ink:light-dark(#0C4A6E,#E0F2FE);--soft:light-dark(#475569,#A5B4C7);--line:light-dark(#BAE6FD,#1E3A5F);--card:light-dark(#FFFFFF,#111C2E);--green:#0C4A6E;--river:light-dark(#0369A1,#38BDF8);--sea:light-dark(#0369A1,#38BDF8);--red:light-dark(#C2410C,#FB923C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,4.5vw,40px)}h3{font-size:22px}
 .wrap{max-width:1100px;margin:0 auto}.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 a{color:var(--river)}p{margin:0}.muted{color:var(--soft)}.nw{white-space:nowrap}
@@ -35,7 +35,7 @@ a{color:var(--river)}p{margin:0}.muted{color:var(--soft)}.nw{white-space:nowrap}
 .hero h1{font-size:clamp(40px,7vw,66px)}
 .lead{font-size:clamp(17px,2vw,20px);max-width:64ch;color:#d5e2da}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.opt{display:grid;gap:8px;padding:20px 22px;border-radius:16px;background:#243a2f;color:#f4f8f5;text-decoration:none;border:2px solid transparent;align-content:start}
+.opt{display:grid;gap:8px;padding:20px 22px;border-radius:16px;background:#0E5A85;color:#f4f8f5;text-decoration:none;border:2px solid transparent;align-content:start}
 .opt:hover,.opt:focus-visible{border-color:#f2b08f;outline:none}
 .opt .tag{font-weight:700;font-size:14px;color:#f2b08f}
 .opt h2{font-size:clamp(26px,3.6vw,34px)}
@@ -93,7 +93,7 @@ tfoot td{font-weight:700;border-bottom:0;font-size:18px}
 .trip .wrap{display:grid;gap:14px}
 .trip h2{font-size:clamp(30px,5vw,48px)}
 .facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:#d5e2da}
-.facts b{display:block;font-family:Fraunces,serif;font-size:28px;color:#fff;line-height:1.1}
+.facts b{display:block;font-family:Outfit,sans-serif;font-weight:800;font-size:28px;color:#fff;line-height:1.1}
 .fig{position:relative;height:clamp(230px,34vw,340px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{font-size:14px;color:#b9cdc1}
@@ -128,13 +128,13 @@ tfoot td{font-weight:700;border-bottom:0;font-size:18px}
 <style>
 .city{margin-top:30px}
 .city h3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-.city h3 span{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--soft)}
+.city h3 span{font-family:Outfit,sans-serif;font-size:15px;font-weight:500;color:var(--soft)}
 .hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
 .hotel{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
 .hotel.top{border:2px solid var(--river)}
 .badge{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--river);color:#fff}
 .badge.alt{background:var(--card);color:var(--ink)}
-.price{font-family:Fraunces,serif;font-size:24px;font-weight:700}
+.price{font-family:Outfit,sans-serif;font-weight:800;font-size:24px;font-weight:700}
 .hotel ul{margin:0;padding-left:18px;font-size:15px}
 .hotel .minus{font-size:15px;color:var(--soft)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:15px;align-self:flex-start;margin-top:auto}
@@ -192,7 +192,7 @@ tfoot td{font-weight:700;border-bottom:0;font-size:18px}
 <style>
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}
 .info div{display:grid;gap:6px;align-content:start}
-.sos{font-family:Fraunces,serif;font-size:44px;font-weight:700;color:var(--red);line-height:1}
+.sos{font-family:Outfit,sans-serif;font-weight:800;font-size:44px;font-weight:700;color:var(--red);line-height:1}
 footer{background:var(--green);color:#d5e2da;font-size:15px}
 footer a{color:#9fe0da}
 </style>
@@ -202,7 +202,7 @@ footer a{color:#9fe0da}
 </div></section>
 
 <footer class="band"><div class="wrap" style="display:grid;gap:8px">
-  <p>Pripravil Maro · Odkazy: <a href="https://www.visittrentino.info/en/guide/tour/adige-valley-cycle-path_tour_7024832">trasa Adiža</a> · <a href="https://www.alpe-adria-radweg.com">trasa Alpe-Adria</a> · <a href="https://www.trenitalia.com">Trenitalia</a> · <a href="https://alpe-adria-radweg.com/en/17015/micotra">vlak Micotra</a> · <a href="https://shop.asfinag.at">rakúska známka</a></p>
+  <p><a href="../">← Späť na darček</a> · Pripravil Maro · Odkazy: <a href="https://www.visittrentino.info/en/guide/tour/adige-valley-cycle-path_tour_7024832">trasa Adiža</a> · <a href="https://www.alpe-adria-radweg.com">trasa Alpe-Adria</a> · <a href="https://www.trenitalia.com">Trenitalia</a> · <a href="https://alpe-adria-radweg.com/en/17015/micotra">vlak Micotra</a> · <a href="https://shop.asfinag.at">rakúska známka</a></p>
   <p>Ceny a podmienky sú z decembra 2026, pred cestou ich ešte overíme.</p>
 </div></footer>
 
@@ -277,7 +277,7 @@ adige:{
  aria:'Výškový profil trasy B: z Tarvisia (751 m) dlhý pozvoľný zjazd do Venzone (asi 230 m), mierne kopce do Udine (110 m) a rovina cez Palmanovu do Grada pri mori.',
  lo:0,hi:800,grid:[200,400,600],max:175,
  prof:[[0,751],[8,722],[15,684],[25,568],[33,470],[40,392],[50,318],[56,272],[60,232],[64,262],[68,285],[72,262],[78,238],[84,250],[90,212],[96,190],[102,168],[108,140],[116,110],[125,82],[135,52],[145,27],[155,14],[165,5],[175,2]],
- stops:[['Tarvisio','Tarvis.',0],['Chiusaforte','Chiusaf.',40],['Venzone','Venzone',60],['Udine','Udine',116],['Palmanova','Palman.',145],['Grado','Grado',175]],
+ stops:[['Tarvisio','Tarvis.',0],['Chiusaforte','Chiusaf.',40,1],['Venzone','Venzone',60],['Udine','Udine',116],['Palmanova','Palman.',145,1],['Grado','Grado',175]],
  hills:[[68,'mierne kopce','Gemona']],
  dayLines:[[60],[116]],dayLabels:[[30,'Deň 1'],[88,'Deň 2'],[146,'Deň 3']],
  days:[
@@ -328,7 +328,7 @@ const draw=()=>{const t=T[cur],W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)re
  const x=k=>L+(W-L-R)*k/t.max,y=h=>TT+(H-TT-B)*(1-(h-t.lo)/(t.hi-t.lo));
  const hAt=k=>{const p=t.prof;for(let i=1;i<p.length;i++){const[a,ha]=p[i-1],[b,hb]=p[i];if(k<=b)return ha+(hb-ha)*(k-a)/(b-a)}return p[p.length-1][1]};
  const mt=(a,b,c)=>`M${a},${base} L${b},${c} L${a+(b-a)*2},${base}Z`;
- let m='';[[0.02,0.16,0.05],[0.1,0.26,0.0],[0.22,0.36,0.1],[0.34,0.47,0.2],[0.45,0.56,0.3],[0.55,0.64,0.42],[0.66,0.72,0.55]].forEach(([a,b,c])=>{m+=`<path d="${mt(W*a,W*b,TT*0.2+H*c*0.55)}" fill="#2c4237"/>`});
+ let m='';[[0.02,0.16,0.05],[0.1,0.26,0.0],[0.22,0.36,0.1],[0.34,0.47,0.2],[0.45,0.56,0.3],[0.55,0.64,0.42],[0.66,0.72,0.55]].forEach(([a,b,c])=>{m+=`<path d="${mt(W*a,W*b,TT*0.2+H*c*0.55)}" fill="#164E63"/>`});
  let grid='';t.grid.forEach(h=>{grid+=`<line x1="${L}" x2="${W-R}" y1="${y(h)}" y2="${y(h)}" stroke="#b9cdc1" stroke-opacity=".25" stroke-dasharray="2 6"/><text x="${W-R}" y="${y(h)-5}" text-anchor="end" fill="#b9cdc1" font-size="${sm?10:12}">${h} m</text>`});
  const P=t.prof.map(([k,h])=>[x(k),y(h)]);
  let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;d+=` Q${P[i][0]},${P[i][1]} ${mx},${my}`}d+=` L${P[P.length-1][0]},${P[P.length-1][1]}`;
@@ -336,8 +336,8 @@ const draw=()=>{const t=T[cur],W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)re
  let lines='';t.dayLines.forEach(([k])=>{lines+=`<line x1="${x(k)}" x2="${x(k)}" y1="${TT*0.55}" y2="${base}" stroke="#f2b08f" stroke-dasharray="4 5" opacity=".7"/>`});
  t.dayLabels.forEach(([k,s])=>{lines+=`<text x="${x(k)}" y="${TT*0.7}" text-anchor="middle" fill="#f2b08f" font-size="${sm?12:14}" font-weight="600">${s}</text>`});
  let hl='';t.hills.forEach(([k,s,l])=>{const px=x(k),py=y(hAt(k));hl+=`<text x="${px}" y="${py-12}" text-anchor="middle" fill="#ffd2bd" font-weight="700" font-size="${sm?11:13}">${esc(s)}</text>`+(sm?'':`<text x="${px}" y="${py-28}" text-anchor="middle" fill="#b9cdc1" font-size="12">${esc(l)}</text>`)});
- let dots='';t.stops.forEach(([n,s,k],i)=>{const px=x(k),ph=Math.round(hAt(k)),py=y(ph);const anc=i==0?'start':i==t.stops.length-1?'end':'middle';
-  dots+=`<circle cx="${px}" cy="${py}" r="${sm?5:7}" fill="#f2b08f" stroke="#1D2B24" stroke-width="3"/>`+
+ let dots='';t.stops.forEach(([n,s,k,minor],i)=>{const px=x(k),ph=Math.round(hAt(k)),py=y(ph);const anc=i==0?'start':i==t.stops.length-1?'end':'middle';
+  dots+=`<circle cx="${px}" cy="${py}" r="${sm?5:7}" fill="#f2b08f" stroke="#0C4A6E" stroke-width="3"/>`;if(sm&&minor)return;dots+=
   `<text x="${px}" y="${H-B+30}" text-anchor="${anc}" fill="#fff" font-weight="700" font-size="${sm?12:15}">${esc(sm?s:n)}</text>`+
   `<text x="${px}" y="${H-B+(sm?46:50)}" text-anchor="${anc}" fill="#b9cdc1" font-size="${sm?11:13}">${k} km · ${ph} m</text>`});
  svg.innerHTML=m+grid+`<path d="${area}" fill="${t.fill}" opacity=".6"/><path d="${d}" fill="none" stroke="${t.accent}" stroke-width="${sm?3:4}" stroke-linejoin="round" stroke-linecap="round"/>`+lines+hl+dots};
