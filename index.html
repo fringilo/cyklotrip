@@ -97,10 +97,10 @@ main{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top))
       <path d="M80 38c-17-23-42-15-32-2 6 8 21 4 32 2zm0 0c17-23 42-15 32-2-6 8-21 4-32 2z" fill="#38BDF8"/></g>
     </svg>
     <h1 id="h-intro">Ocino, máš darček!</h1>
-    <p>Spoločný cyklovýlet do Talianska: tri noci a okolo 175 km na bicykli. Pripravil som dve trasy a vybrať si môžeš ty.</p>
+    <p>Spoločný cyklovýlet do Talianska: tri noci a okolo 175 km na bicykli. Ježiško pripravil dve trasy a vybrať si môžeš ty.</p>
     <button class="btn btn-acc" style="width:100%" id="open"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Otvoriť darček</button>
   </div>
-  <p class="from">Od Mara · Vianoce 2026</p>
+  <p class="from">Od Ježiška · Vianoce 2026</p>
 </section>
 
 <style>
@@ -188,14 +188,14 @@ main{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top))
   <div class="done">
     <div class="badge-ok" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
     <h1 id="h-done" tabindex="-1"></h1>
-    <p>Posledný krok: pošli mi svoj výber, nech môžem rezervovať hotely a vlaky.</p>
+    <p>Posledný krok: pošli Ježiškovi svoj výber, nech môže rezervovať hotely a vlaky.</p>
   </div>
-  <p class="msg-l">Správa pre Mara</p>
+  <p class="msg-l">Správa pre Ježiška</p>
   <p class="msg" id="msg"></p>
   <a class="btn btn-wa" id="wa" href="#"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Poslať cez WhatsApp</a>
   <button class="btn btn-ghost" id="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Skopírovať správu</button>
   <p class="hint" id="copied" role="status"></p>
-  <p class="hint">Ak WhatsApp nemáš, skopíruj správu a pošli mi ju SMS-kou.</p>
+  <p class="hint">Ježiško číta správy na Marovom telefóne. Ak WhatsApp nemáš, skopíruj správu a pošli ju Marovi SMS-kou.</p>
   <button class="link-back" data-back="pick" style="justify-self:center"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>Ešte si to rozmyslím</button>
 </section>
 </main>
@@ -235,7 +235,7 @@ function openTrip(k){cur=k;const t=T[k];$('s-trip').style.setProperty('--c',t.c)
  $('t-know').innerHTML=t.know.map(s=>`<li>${esc(s)}</li>`).join('');
  $('t-more').href='itinerar/#'+t.anchor;$('choose-l').textContent=`Vyberám trasu ${k.toUpperCase()}`;
  show('trip')}
-const text=()=>`Ahoj Maro! Ďakujem za darček. Vyberám si ${T[cur].tag}: ${T[cur].title}. Poďme na to!`;
+const text=()=>`Ahoj Ježiško! Ďakujem za darček. Vyberám si ${T[cur].tag}: ${T[cur].title}. Poďme na to!`;
 $('choose').addEventListener('click',()=>{try{localStorage.setItem('gift-pick',cur)}catch(e){}
  $('h-done').textContent=`Super, ${T[cur].tag}!`;$('msg').textContent=text();
  $('wa').href='https://wa.me/?text='+encodeURIComponent(text());$('copied').textContent='';show('done')});
