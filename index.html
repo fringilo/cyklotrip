@@ -195,7 +195,7 @@ main{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top))
   <a class="btn btn-wa" id="wa" href="#"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Poslať cez WhatsApp</a>
   <button class="btn btn-ghost" id="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Skopírovať správu</button>
   <p class="hint" id="copied" role="status"></p>
-  <p class="hint">Ježiško číta správy na Marovom telefóne. Ak WhatsApp nemáš, skopíruj správu a pošli ju Marovi SMS-kou.</p>
+  <p class="hint">Správa príde rovno Ježiškovi, ktorý číta správy na Marovom telefóne. Ak WhatsApp nemáš, skopíruj ju a pošli SMS-kou na +421 944 486 317.</p>
   <button class="link-back" data-back="pick" style="justify-self:center"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>Ešte si to rozmyslím</button>
 </section>
 </main>
@@ -238,7 +238,7 @@ function openTrip(k){cur=k;const t=T[k];$('s-trip').style.setProperty('--c',t.c)
 const text=()=>`Ahoj Ježiško! Ďakujem za darček. Vyberám si ${T[cur].tag}: ${T[cur].title}. Poďme na to!`;
 $('choose').addEventListener('click',()=>{try{localStorage.setItem('gift-pick',cur)}catch(e){}
  $('h-done').textContent=`Super, ${T[cur].tag}!`;$('msg').textContent=text();
- $('wa').href='https://wa.me/?text='+encodeURIComponent(text());$('copied').textContent='';show('done')});
+ $('wa').href='https://wa.me/421944486317?text='+encodeURIComponent(text());$('copied').textContent='';show('done')});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('copied').textContent='Správa je skopírovaná.'}catch(e){$('copied').textContent='Kopírovanie nefunguje, správu si prepíš z rámčeka vyššie.'}});
 }
 </script>
