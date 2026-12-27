@@ -212,16 +212,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 
 const cmp=[
- ['Trasa na bicykli','Bolzano → Trento → Verona','Villach → Tarvisio → Venzone → Cividale → Udine → Grado'],
- ['Kilometre','~175 km za 2 dni (72 a 103 km)','~250 km za 3,5 dňa (asi 96, 76, 59 a 20 km)'],
+ ['Trasa na bicykli','Bolzano → Trento → Verona','Villach → Tarvisio → Venzone → Udine → Aquileia → Grado'],
+ ['Kilometre','~175 km za 2 dni (72 a 103 km)','~230 km za 3 dni (asi 96, 100 a 30 km)'],
  ['Charakter','Rovina popri rieke, jablkové sady, vinice a hrady','Z hôr dolu po starej železnici, tunely a mosty, potom rovina k moru'],
- ['Stúpania','Dve krátke na 3. deň, asi 100 a 90 m','1. deň asi +350 m do Tarvisia, potom dlhý zjazd; 2. deň mierne kopce'],
+ ['Stúpania','Dve krátke na 3. deň, asi 100 a 90 m','Piatok asi +350 m do Tarvisia, potom dlhý zjazd; sobota mierne kopce do Udine'],
  ['Cesta autom','~750 km, 8 – 9 h, Brenner a talianska diaľnica','~430 km, asi 4,5 h, len rakúska známka'],
- ['Kde nechať auto','Pri hoteli vo Verone','Na parkovisku pri stanici Villach'],
+ ['Kde nechať auto','Pri hoteli vo Verone','Pri hoteli alebo na P+R pri stanici Villach'],
  ['Vlak s bicyklami','Raz: Verona → Bolzano','Raz: z Cervignana späť do Villachu'],
  ['Cieľ','Verona a Aréna','Grado a kúpanie v Jadranskom mori'],
  ['Kedy','Koniec apríla až jún alebo september','Dohodnuté: štvrtok 3. až nedeľa 6. júna 2027'],
- ['Rozpočet pre 2','900 – 1 200 €','870 – 1 110 €']
+ ['Rozpočet pre 2','900 – 1 200 €','840 – 1 100 €']
 ];
 document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
 
@@ -271,39 +271,37 @@ adige:{
 },
 'alpe-adria':{
  tag:'Trasa B · Rakúsko a Taliansko',title:'Z Álp po starej železnici až k moru',accent:'#9cc9ff',fill:'#2f5f8f',
- lead:'Autom do Villachu a odtiaľ rovno na bicykli: cez hranicu do Tarvisia, po starej železnici dolu do Venzone, okľukou cez Cividale do Udine a po rovine až k moru do Grada. Späť k autu priamym vlakom Micotra.',
- facts:[['~250 km','na bicykli za 3,5 dňa'],['80 – 100 km','denne'],['3 noci','Venzone · Udine · Grado'],['3. – 6. 6.','jún 2027, štvrtok až nedeľa']],
- cap:'Profil je približný, podľa nadmorských výšok miest na trase. Prvý deň stúpa z Villachu do Tarvisia (37 km, asi +350 m) a potom ide dlhý zjazd po starej železnici do Venzone. Druhý deň vedie okľukou cez Cividale del Friuli s miernymi kopcami. Tretí deň je rovina až k moru.',
- aria:'Výškový profil trasy B: z Villachu (500 m) stúpanie do Tarvisia (751 m), dlhý zjazd do Venzone (asi 230 m), mierne kopce cez Cividale do Udine (110 m) a rovina do Grada pri mori.',
- lo:0,hi:800,grid:[200,400,600],max:231,
- prof:[[0,500],[8,520],[18,570],[25,600],[31,660],[37,751],[45,722],[52,684],[62,568],[70,470],[77,392],[87,318],[93,272],[96,232],[104,272],[112,250],[120,230],[130,190],[140,150],[147,135],[155,128],[164,118],[172,110],[181,82],[191,52],[201,27],[211,14],[221,5],[231,2]],
- stops:[['Villach','Villach',0],['Tarvisio','Tarvis.',37,1],['Venzone','Venzone',96],['Cividale','Cividale',147,1],['Udine','Udine',172],['Grado','Grado',231]],
+ lead:'Vo štvrtok večer autom do Villachu a v piatok ráno rovno na bicykli: cez hranicu do Tarvisia, po starej železnici dolu do Venzone, cez Udine a Palmanovu do rímskej Aquileie a v nedeľu ráno k moru do Grada. Späť k autu priamym vlakom Micotra.',
+ facts:[['~230 km','na bicykli za 3 dni'],['80 – 100 km','denne v piatok a sobotu'],['3 noci','Villach · Venzone · Aquileia'],['3. – 6. 6.','jún 2027, štvrtok až nedeľa']],
+ cap:'Profil je približný, podľa nadmorských výšok miest na trase. V piatok stúpa trasa z Villachu do Tarvisia (37 km, asi +350 m) a potom ide dlhý zjazd po starej železnici do Venzone. V sobotu sú do Udine mierne kopce, potom rovina až do Aquileie. V nedeľu krátko k moru do Grada.',
+ aria:'Výškový profil trasy B: z Villachu (500 m) stúpanie do Tarvisia (751 m), dlhý zjazd do Venzone (asi 230 m), mierne kopce do Udine (110 m) a rovina cez Palmanovu a Aquileiu do Grada pri mori.',
+ lo:0,hi:800,grid:[200,400,600],max:211,
+ prof:[[0,500],[8,520],[18,570],[25,600],[31,660],[37,751],[45,722],[52,684],[62,568],[70,470],[77,392],[87,318],[93,272],[96,232],[100,262],[104,285],[108,262],[114,238],[120,250],[126,212],[132,190],[138,168],[144,140],[152,110],[162,82],[172,52],[178,30],[188,16],[200,5],[211,2]],
+ stops:[['Villach','Villach',0],['Tarvisio','Tarvis.',37,1],['Venzone','Venzone',96],['Udine','Udine',152],['Aquileia','Aquil.',200,1],['Grado','Grado',211]],
  hills:[],
- dayLines:[[96],[172]],dayLabels:[[48,'Deň 1'],[134,'Deň 2'],[202,'Deň 3']],
+ dayLines:[[96],[200]],dayLabels:[[48,'Piatok'],[148,'Sobota']],
  days:[
-  {d:'Deň 1 · št 3. 6.',t:'Bratislava → Villach → Tarvisio → Venzone',km:'~96 km · do kopca a potom dlhý zjazd',tl:[['5:00','Odchod z Bratislavy cez Viedeň, Graz a Klagenfurt.'],['9:30','Villach: auto na parkovisko pri hlavnej stanici, bicykle z nosiča, káva.'],['10:00','Štart na trase Alpe-Adria popri rieke Gail cez Arnoldstein k talianskej hranici.'],['12:30','Tarvisio (37 km, asi +350 m). Obed a odtiaľ už takmer stále z kopca.'],['13:30','Stará železnica s tunelmi a mostmi, údolie rieky Fella, Pontebba a Chiusaforte.'],['17:30','Venzone, stredoveké mestečko s hradbami, obnovené po zemetrasení v roku 1976.'],['19:30','Večera: frico a prosciutto zo San Daniele.']],tip:'Najdlhší deň výletu: 4,5 h za volantom a potom ~96 km. Vyraziť skoro a v tuneloch zapnúť svetlá. Ak by sme meškali, z Villachu do Tarvisia ide vlak s bicyklami a ušetrí 37 km.'},
-  {d:'Deň 2 · pi 4. 6.',t:'Venzone → Gemona → Cividale → Udine',km:'~76 km · mierne kopce',tl:[['8:00','Raňajky a štart, krátko do Gemony.'],['9:00','Cyklotrasa FVG3 popod kopce cez Tarcento a Povoletto (z Gemony do Cividale asi 43 km).'],['12:30','Cividale del Friuli, mestečko UNESCO s Čertovým mostom nad riekou Natisone. Obed.'],['14:30','Po rovine do Udine (asi 20 km).'],['16:00','Udine: ubytovanie a Piazza della Libertà.'],['19:30','Pohár „tajut" v osterii a večera: cjarsons alebo polenta s Montasiom.']],tip:'Cividale je najkrajšia zastávka dňa, oplatí sa tam dlhší obed. Z Cividale do Udine jazdí aj vlak s bicyklami, ak by nohy povedali dosť.'},
-  {d:'Deň 3 · so 5. 6.',t:'Udine → Palmanova → Aquileia → Grado',km:'~59 km + okruh v lagúne',tl:[['8:30','Štart po rovine na juh.'],['10:00','Palmanova, pevnosť v tvare deväťcípej hviezdy (UNESCO). Káva na námestí.'],['12:30','Aquileia: rímske vykopávky a bazilika s mozaikovou podlahou (UNESCO). Obed.'],['14:30','Most cez lagúnu do Grada, koniec trasy Alpe-Adria.'],['16:00','Kúpanie v mori. Kto chce viac kilometrov, večerný okruh okolo Grada a lagúny (15 – 20 km).'],['19:30','Rozlúčková večera: boreto a la graisana.']],tip:'Najľahší deň, takže je čas na Palmanovu, Aquileiu aj na more.'},
-  {d:'Deň 4 · ne 6. 6.',t:'Grado → Cervignano (vlak) → Villach → Bratislava',km:'~20 km + vlak + autom ~430 km',tl:[['8:00','Raňajky pri mori.'],['9:00','Na bicykli asi 20 km cez Aquileiu na stanicu Cervignano-Aquileia-Grado.'],['10:30','Priamy vlak Micotra s bicyklami do Villachu, asi 2 – 2,5 h.'],['13:30','Villach: bicykle na auto a obed.'],['18:30','Príchod domov.']],tip:'Micotra zastavuje v Cervignane len cez víkend, preto sa vraciame v nedeľu. Miesto na bicykel treba vopred rezervovať.'}
+  {d:'Štvrtok 3. 6.',t:'Bratislava → Villach',km:'autom ~430 km',tl:[['15:00','Odchod po práci cez Viedeň, Graz a Klagenfurt.'],['19:30','Villach: ubytovanie pri hlavnej stanici, auto zostane na parkovisku až do nedele.'],['20:00','Večera v starom meste a prechádzka popri Dráve.']],tip:'Večer pripraviť bicykle a skontrolovať rezerváciu vlaku Micotra na nedeľu.'},
+  {d:'Piatok 4. 6.',t:'Villach → Tarvisio → Venzone',km:'~96 km · do kopca a potom dlhý zjazd',tl:[['7:30','Raňajky a štart na trase Alpe-Adria popri rieke Gail cez Arnoldstein.'],['10:00','Tarvisio (37 km, asi +350 m). Káva a odtiaľ už takmer stále z kopca.'],['12:30','Stará železnica s tunelmi a mostmi, obed v Pontebbe alebo v Chiusaforte.'],['16:00','Venzone, stredoveké mestečko s hradbami, obnovené po zemetrasení v roku 1976.'],['19:30','Večera: frico a prosciutto zo San Daniele.']],tip:'V tuneloch zapnúť svetlá. Niektoré sú dlhé a chladné, vetrovku mať po ruke.'},
+  {d:'Sobota 5. 6.',t:'Venzone → Udine → Palmanova → Aquileia',km:'~100 km · mierne kopce, potom rovina',tl:[['7:30','Raňajky a štart cez Gemonu.'],['11:00','Udine (asi 56 km): káva na Piazza della Libertà.'],['12:30','Obed v Udine alebo cestou na juh.'],['14:30','Palmanova, pevnosť v tvare deväťcípej hviezdy (UNESCO).'],['16:30','Aquileia: rímske vykopávky a bazilika s mozaikovou podlahou (UNESCO).'],['19:30','Večera v Aquileii.']],tip:'Najdlhší deň, ale za Udine je to už len rovina. Ak by bolo treba, z Udine ide vlak s bicyklami do Palmanovy alebo Cervignana.'},
+  {d:'Nedeľa 6. 6.',t:'Aquileia → Grado → Cervignano (vlak) → Villach → domov',km:'~30 km + vlak + autom ~430 km',tl:[['8:00','Raňajky.'],['8:30','Po cyklotrase 11 km cez lagúnu do Grada, koniec trasy Alpe-Adria.'],['9:15','Kúpanie v mori a káva pri prístave.'],['11:00','Asi 20 km na bicykli na stanicu Cervignano-Aquileia-Grado.'],['12:30','Priamy vlak Micotra s bicyklami do Villachu, asi 2 – 2,5 h.'],['15:00','Villach: bicykle na auto a cesta domov, príchod večer.']],tip:'Micotra zastavuje v Cervignane len cez víkend a len pár razy za deň. Časy treba podľa cestovného poriadku 2027 upraviť a miesto na bicykel rezervovať vopred.'}
  ],
- stayNote:'Ceny sú za dvojlôžkovú izbu pre dvoch na noc podľa rezervačných portálov, kde ich uvádzajú; v sezóne môžu byť vyššie. K tomu sa platí miestna daň. Auto bude tri noci na parkovisku vo Villachu.',
+ stayNote:'Ceny sú za dvojlôžkovú izbu pre dvoch na noc podľa rezervačných portálov, kde ich uvádzajú; v sezóne môžu byť vyššie. K tomu sa platí miestna daň. Auto bude od štvrtka do nedele vo Villachu.',
  stays:[
-  {city:'Venzone',when:'noc 1 · po zjazde z hôr',list:[
-   {top:'Odporúčam',n:'Hotel Ristorante Carnia',p:'od ~85 €',plus:['Priamo pri trase Alpe-Adria, asi 5 km pred Venzone','Veľká garáž na bicykle s nabíjaním, mapy a skoršie raňajky na želanie','Reštaurácia otvorená na obed aj večeru','Parkovanie, hodnotenie okolo 8,2 – 8,4 z 10'],minus:'Je mimo historického centra; do Venzone sa ide ešte 5 km po trase.',q:'Hotel Carnia Via Canal del Ferro 28 Venzone'},
-   {top:'Pri mestečku',n:'Alma Living Hotel – Al Girarrosto',p:'od ~110 €',plus:['Na okraji Venzone, pešo do centra','Hostia chvália bezpečné miesto na bicykle a garáž s nabíjaním e-bikov','Reštaurácia, záhrada a terasa'],minus:'O niečo drahší; wellness je za príplatok.',q:'Alma Living Hotel Via Pontebbana Venzone'},
-   {top:'Penzión',n:'Piano B',p:'cena podľa termínu',plus:['Malý penzión priamo vo Venzone','Hodnotenie hostí okolo 9,1 z 10'],minus:'Úschovu bicyklov treba overiť pri rezervácii.',q:'Piano B Venzone'}]},
-  {city:'Udine',when:'noc 2 · mesto s námestiami a osteriami',list:[
-   {top:'Odporúčam',n:'Hotel San Giorgio',p:'cena podľa termínu',plus:['V centre Udine, 5 minút od hradu','Blízko cyklotrasy, hostia spomínajú miesto pre bicykle','Reštaurácia v hoteli'],minus:'Cenu a podmienky pre bicykle overiť pri rezervácii.',q:'Hotel San Giorgio Udine'},
-   {top:'Pre cyklistov',n:'Hotel Suite Inn',p:'cena podľa termínu',plus:['Ubytovanie označené ako priateľské k cyklistom','Hostia chvália úschovu bicyklov a raňajky','Príchod od 13:00, odchod do 12:00'],minus:'Bez reštaurácie.',q:'Hotel Suite Inn Via di Toppo 25 Udine'},
-   {top:'Priamo na trase',n:'Meditur Hotel Udine Nord',p:'cena podľa termínu',plus:['Na severnom okraji Udine, kde trasa vchádza do mesta','Bike hotel, bicykle zdarma a parkovanie zdarma'],minus:'Mimo centra; večer do mesta autobusom alebo na bicykli.',q:'Meditur Hotel Udine Nord Via Alpe Adria 10'}]},
-  {city:'Grado',when:'noc 3 · cieľ pri mori',list:[
-   {top:'Odporúčam',n:'Hotel Hannover',p:'cena podľa termínu',plus:['V starom meste pri rybárskom prístave, 200 m od mora','Na zozname bike hotelov v Grade','Úschova bicyklov pod kamerovým dohľadom'],minus:'Štvorhviezdičkový, v lete drahší.',q:'Hotel Hannover Grado'},
-   {top:'Pri pláži',n:'Hotel Costa Azzurra',p:'od ~140 €',plus:['300 m od pláže Costa Azzurra','Miestnosť na bicykle, hostia chvália raňajky','Hodnotenie 9,2 z 10'],minus:'Cena podľa sezóny vyššia.',q:'Hotel Costa Azzurra Grado'},
-   {top:'Lacnejšia voľba',n:'Hotel Villa d’Este',p:'cena podľa termínu',plus:['Trojhviezdičkový hotel bez reštaurácie','Na zozname bike hotelov v Grade'],minus:'Jednoduchší hotel.',q:"Hotel Villa d'Este Via Parini 9 Grado"}]}
+  {city:'Villach',when:'noc 1 · štvrtok večer, auto tu zostane do nedele',list:[
+   {top:'Odporúčam',n:'harry\u2019s home Villach',p:'~90 – 110 €',plus:['Pár krokov od hlavnej stanice, kam sa v nedeľu vrátime vlakom','Hotel na troch diaľkových cyklotrasách vrátane Alpe-Adria','Hodnotenie okolo 9,4 z 10, raňajky za príplatok','Parkovanie v hoteli asi 16 € na deň'],minus:'Parkovanie na 4 dni vyjde okolo 64 €. Lacnejšie môže byť P+R pri stanici; s hotelom dohodnúť aj úschovu bicyklov.',q:"harry's home Villach"},
+   {top:'Lacnejšia voľba',n:'B&B HOTEL Villach',p:'cena podľa termínu',plus:['Jednoduchý hotel s parkoviskom','Hodnotenie okolo 8,6 z 10'],minus:'Ďalej od stanice; úschovu bicyklov overiť.',q:'B&B HOTEL Villach'}]},
+  {city:'Venzone',when:'noc 2 · po zjazde z hôr',list:[
+   {top:'Odporúčam',n:'Hotel Ristorante Carnia',p:'od ~85 €',plus:['Priamo pri trase Alpe-Adria, asi 5 km pred Venzone','Veľká garáž na bicykle s nabíjaním, mapy a skoršie raňajky na želanie','Reštaurácia otvorená na obed aj večeru'],minus:'Mimo historického centra; do Venzone sa ide ešte 5 km po trase.',q:'Hotel Carnia Via Canal del Ferro 28 Venzone'},
+   {top:'Pri mestečku',n:'Alma Living Hotel – Al Girarrosto',p:'od ~110 €',plus:['Na okraji Venzone, pešo do centra','Hostia chvália bezpečné miesto na bicykle','Reštaurácia, záhrada a terasa'],minus:'O niečo drahší.',q:'Alma Living Hotel Via Pontebbana Venzone'}]},
+  {city:'Aquileia',when:'noc 3 · rímske mesto 11 km od mora',list:[
+   {top:'Odporúčam',n:'Hotel Patriarchi',p:'cena podľa termínu',plus:['Trojhviezdičkový hotel asi 200 m od baziliky','Reštaurácia v hoteli, raňajky v cene','Hostia chvália priamy prístup na cyklotrasu do Grada a výborné požičiavané bicykle'],minus:'Úschovu vlastných bicyklov potvrdiť pri rezervácii.',q:'Hotel Patriarchi Via Giulia Augusta 12 Aquileia'},
+   {top:'Agroturistika',n:'Agriturismo Ai Due Leoni',p:'cena podľa termínu',plus:['Na vidieku pri ceste z Aquileie do Grada, pár metrov od cyklotrasy','Bazén a záhrada'],minus:'Mimo centra Aquileie; večer na večeru na bicykli.',q:'Agriturismo Ai Due Leoni Aquileia'},
+   {top:'Apartmán',n:'Theodore Felix',p:'cena podľa termínu',plus:['Apartmán priamo na Piazza Capitolo pri bazilike','Blízko trasy Alpe-Adria'],minus:'Bez raňajok.',q:'Theodore Felix Aquileia'}]}
  ],
  transport:[
   {h:'Autom do Villachu a späť',p:'Bratislava → Viedeň → Graz → Klagenfurt → Villach. Okolo 430 km, asi 4,5 hodiny. Do Talianska autom vôbec nejdeme.',li:['Rakúska diaľničná známka na 10 dní: <b class="nw">13 €</b> (cena na rok 2027), len digitálna, kúpiť vopred na shop.asfinag.at.','Parkovanie: P+R pri hlavnej stanici Villach má 90 miest a podľa parkovacieho portálu stojí asi <b class="nw">50 € za 5 dní</b>. Pred cestou overiť; ďalšia možnosť je garáž Bahnhof-Draupassage.','Žiadne mýto za Brenner ani talianske diaľnice.']},
-  {h:'Vlak Micotra s bicyklami',p:'Micotra jazdí denne medzi Villachom a Udine a cez víkend až do Terstu so zastávkou v Cervignane (pre Aquileiu a Grado).',li:['Na bicykel treba <b>vopred rezervovať miesto</b>; lístok sa dá kúpiť aj vo vlaku bez príplatku.','Villach → Udine od <b class="nw">13 €</b>; cesta Villach → Cervignano trvá asi 2 – 2,5 h.','Deň 1: z Villachu ideme rovno na bicykli, vlak netreba. Len ak by sme meškali, ide vlak do Tarvisia.','Deň 4: v sobotu alebo v nedeľu priamo z Cervignana do Villachu. V pracovný deň len z Udine.','V septembri 2026 boli medzi Villachom a Udine na čas náhradné autobusy; cestovný poriadok na rok 2027 pred rezerváciou skontrolovať.']}
+  {h:'Vlak Micotra s bicyklami',p:'Micotra jazdí denne medzi Villachom a Udine a cez víkend až do Terstu so zastávkou v Cervignane (pre Aquileiu a Grado).',li:['Na bicykel treba <b>vopred rezervovať miesto</b>; lístok sa dá kúpiť aj vo vlaku bez príplatku.','Villach → Udine od <b class="nw">13 €</b>; cesta Villach → Cervignano trvá asi 2 – 2,5 h.','V piatok ideme z Villachu rovno na bicykli, vlak tam netreba.','V nedeľu priamo z Cervignana do Villachu. V pracovný deň by sme museli ísť z Udine.','V septembri 2026 boli medzi Villachom a Udine na čas náhradné autobusy; cestovný poriadok na rok 2027 pred rezerváciou skontrolovať.']}
  ],
  foods:[
   {h:'Venzone: reštaurácia Hotela Carnia',p:'Otvorená na obed aj večeru aj pre neubytovaných, priamo pri trase.',q:'Hotel Ristorante Carnia Venzone'},
@@ -313,8 +311,8 @@ adige:{
   {h:'Grado: boreto a la graisana',p:'Rybí guláš rybárov z lagúny, podávaný s bielou polentou. Ideálna rozlúčková večera pri prístave.',q:'boreto a la graisana Grado ristorante'},
   {h:'Sladká bodka',p:'Gubana, friulský koláč so sušeným ovocím a orechmi.',q:''}
  ],
- budget:[['Palivo','~860 km tam a späť','100 – 130 €'],['Známka a parkovanie','Rakúska známka a 4 dni na parkovisku vo Villachu','60 – 70 €'],['Vlak a bicykle','Cervignano → Villach pre dvoch aj s bicyklami','30 – 50 €'],['Ubytovanie','Venzone, Udine, Grado, dvojlôžková izba, miestna daň','330 – 420 €'],['Jedlo','Raňajky, obedy na trase, 3 večere, káva','300 – 400 €'],['Rezerva','Duša, plážový slnečník, zmrzlina','~50 €']],total:'870 – 1 110 €',
- info:[['Cyklotrasa','Alpe-Adria z Villachu do Grada (Rakúsko, potom FVG1 v Taliansku), v horách po bývalej železničnej trati s tunelmi a mostmi. Druhý deň okľuka po cyklotrase FVG3 cez Cividale.'],['Sezóna','Úsek z Tarvisia do Venzone je každý rok od novembra do apríla zatvorený, preto len máj až september.'],['Návrat','Ak by vlak nevyšiel, cez sezónu jazdia aj súkromné kyvadlové autobusy pre cyklistov z Grada do Villachu (napr. Rudigier-Reisen).']]
+ budget:[['Palivo','~860 km tam a späť','100 – 130 €'],['Známka a parkovanie','Rakúska známka a 4 dni parkovania vo Villachu','60 – 80 €'],['Vlak a bicykle','Cervignano → Villach pre dvoch aj s bicyklami','30 – 50 €'],['Ubytovanie','Villach, Venzone, Aquileia, dvojlôžková izba, miestna daň','290 – 380 €'],['Jedlo','Raňajky, obedy na trase, 3 večere, káva','300 – 400 €'],['Rezerva','Duša, plážový slnečník, zmrzlina','~50 €']],total:'840 – 1 100 €',
+ info:[['Cyklotrasa','Alpe-Adria z Villachu do Grada (Rakúsko, potom FVG1 v Taliansku), v horách po bývalej železničnej trati s tunelmi a mostmi. '],['Sezóna','Úsek z Tarvisia do Venzone je každý rok od novembra do apríla zatvorený, preto len máj až september.'],['Návrat','Ak by vlak nevyšiel, cez sezónu jazdia aj súkromné kyvadlové autobusy pre cyklistov z Grada do Villachu (napr. Rudigier-Reisen).']]
 }
 };
 
